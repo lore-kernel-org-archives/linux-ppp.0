@@ -1,108 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795443042;
-	b=biMo6KZpX1XTBnyoKybkl3lt93OWC/Zp8x/Vky9rKMCZTs/9h0+QA3HNHEu0EwrVJjwo
-	 Z4XammSRuuFi2FDnpdpbjE2uDAX+RO/HHNXFQX7Ilni4s4+BYFBNH6cH4lnOCMQMgMLFB
-	 IgEOIIBQb5C9qfNF6ThOfBhCt7G/yWzhRhu4z0nAbHTi1b9YHWQMNiGDa7vddXO9yG+nP
-	 O7TatsYGPza8v9WdQG2ICVTxfk7MUle5gae5Ii2pNjr3dQSOdOp4QdOz7ZVJ0O88Qv0is
-	 wsV+5qNqSkzUEJRXjgfEX1UusJzMWsOG2d8L/y8znsthRpmD1qsGIAuNo1fBGesc3QQ==
+	t=1795703444;
+	b=0jgjEtH3eEU2W1eKLIK1fuLqaWRKqZPN2fZDnf5nhmKEu+DWNiGRq82T0HFmHqHW/PXt
+	 LJA7wyowPl/ze9F1TiDXFdzT29OF4QAlwDgaCh/xdCRydw9zAPrE8xCofxWbuUyE5bgSo
+	 7eukCzcuYJ7nHt1nzEtyrbaGw2mwHZ4x6WogbRnhdgIDVA6be6E+3f+5tRlrRoyZ3Y733
+	 TDqnTf9z44tiICixqqEhIckMvWUeTpbbkvWgsVyldM5fB9p2Ywwy9Watp7xuys9IFzrIm
+	 /qC/2EgtQpUeua1jGGuyDFfcs0Wwvf3dvzERF/WlGvmrJrriszR1lDpjiPoz52O0n1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795443042;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=d1AIvaF+IpG23jdKP21kq1wT2/x6/exBEcH0NfLvcbg=;
-	b=TNthZEa0FrL5wFobvdpN+4sWMebujgkRAdjjTB6xM/28GQqypqo0z0yDPnSo/efXDXmi
-	 zbRxodnvlnqOEmTetE5g1Par5fLisp1XNGQNZZQZ/GQ3vj98WWTcyCS++U0F7qNJdiWGa
-	 rfSAtysekkbHnBS24Tx8V9/adpuJZ+RHsCwcOZsQY4WTQo5+nDFETrX4GfpFd+enSBm9T
-	 GQPvgw4fNm4r9aT7iwQEtuV1bgQAqCohqXV5Cmi8zDtWe6Cb6hfDkkr2Uwq1JCS/ewPpw
-	 fW+I1P5G+Kv8rbfnI14J7KtyJI51yM0EAfqK+WynkCBP+YfemJLtnETN0HY+mcL9CMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795703444;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eRUX/5S9UOo+rDRG4Qm3COyRot6eWYZZm9uVcRV35C4=;
+	b=qxuwwtSqGSlLY8kK5G0h2P9m1UMO/2jTSBc97JCBVsKIsw97+rYGp0SsGeSJoZIgVFa4
+	 5sZojw+Py6JygyVgJmIptymhRNn/Mz9ZOnM3v68ffWU7ln0aMHciExSUs0qSzerLKjcZB
+	 6IXLJAnFIJDgn/TmcOuaIxG2+NeaJJdaaAQAPFgvOr2Ks5bxGt8uGsv78DUCKUxnMWpLG
+	 n/BmbmS+uWxuZtZ6uri5nYnYIjVlkoBs85E4pM342XbYR2FbfoRJN8/PdPRTNN4r/f19c
+	 heflAzGrfnLDVAhVaGkpXRefjh57CqHbyg3GUQ8XmMDadyWGOXNNT48wOZtnGci0W4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UOAZzI6f;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HS8Zw2vZ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNrV4sZV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 541F4606A31E
-	for <linux-ppp@vger.kernel.org>; Mon, 23 Nov 2026 14:10:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 541F4606A31E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 201F3606A6A1;
+	Thu, 26 Nov 2026 14:30:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UOAZzI6f;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HS8Zw2vZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1795443041;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=d1AIvaF+IpG23jdKP21kq1wT2/x6/exBEcH0NfLvcbg=;
-	b=UOAZzI6f4ouMYpqmsR9B6iczkGyCAOKoXOgRN0PkUcFFK6VY0Zkf5epR42NhSFdljcZ0NS
-	sq/fjR4LzGVZspphQS6Uayx/MDoHNk16mriAvviAnwAeuw/xzH67mc9Q8g8JhmJ1YNHehY
-	nvLfKdvTk9PVgXrPD8k5t5BD2SUEo8k=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-609-9nPDlHNKMpSE_FJYJ8DpHg-1; Mon, 23 Nov 2026 14:10:38 +0000
-X-MC-Unique: 9nPDlHNKMpSE_FJYJ8DpHg-1
-X-Mimecast-MFC-AGG-ID: 9nPDlHNKMpSE_FJYJ8DpHg_1795443037
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4ad3d35e899so27281515e9.1
-        for <linux-ppp@vger.kernel.org>; Mon, 23 Nov 2026 06:10:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1795443037; x=1796047837; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d1AIvaF+IpG23jdKP21kq1wT2/x6/exBEcH0NfLvcbg=;
-        b=HS8Zw2vZXfRc5pFzephO2HuWpukeODdUPJWODFDzfTzL1EPdjohlBLWUS0rNDp2W3a
-         nRjseF5wUM4SA6L6JJlbCMTT73Iff6mg37WzyFIFM2I7IS8FBJQm0QWv2nTFK69oAnzv
-         nqF2dULsnlZHybk80icp6Ocle6YhYwvm5sgptB0Dm+2piFGDF0eAi3FMZHvsrj2IEQIq
-         TDssYGhFKvPZpQTr6Co9sbqGe0pY7mQPqFGmC2Mx7y2nqSLPs2e5lVG2UKbP+6tXCboq
-         usbJX5nI7eSUpDMWD5gEA+5UililtpM2WQ6H+VhOZ7UwzCkVvZJZeUMcvHkB3c9i6I7E
-         vjYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795443037; x=1796047837;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d1AIvaF+IpG23jdKP21kq1wT2/x6/exBEcH0NfLvcbg=;
-        b=KQNYWHVO7oxfQDvkPjrGkIK1gM6tqeYxXLb38qT2GsKT0tumd26kt5nIcKcRvsT+3b
-         UXYnRsUPj3u+V1/kKXif7bU0/QJ67zug6DdT95uMgjuWmKVJ6oAyDpveYLJxw/MrNmZb
-         zm7bcvZLc/oB02fCZgA55171N28Ks26u22hApfjBlPWX3bi0TTxIbXlGl8HuPAuj/zCb
-         CUL721ISdtCMWtkIHjT+uDDJVNqFImLC4vOXJ2c4cndGLFfD9y7EcgoOGR/wSSQUJlMd
-         siP1c1Kac+KoV1ZioU6/Y0JzLla6ONaEDxYC7NMkAAXjjcDeX5znGn1aMXPbW1iLezvg
-         HjRw==
-X-Forwarded-Encrypted: i=1; AL+hErEpbCzreMpkEoDTKGOYgFhqDaTFt2nltNTE1wsdsG+ABFHhWbbqKRaqCftoGPUlfrCd9IrhP4PpvuU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++YHM0+gNtrMAHRqZzLJNjuEgG/lZZt5+kntytMPMR3/SjjAbQ
-	XfzYYy2lJnWW/7vEyYPSWvTjEQ7LBkIiyC2NOLnnTN9sAJ8IDAuwjdNCyPDmhvSk5HHg8VDWsid
-	YuI8ww1gxMKiEye7q4tqIZQvO/MYkamsoute7u0achA+aXl7cIHMvYXtK6baqyQ==
-X-Gm-Gg: AZFdTZfPzTwum72aJ15h/8NEBp03PFPpTKqH/0RxCN+P4qg3Bnk8YF+/TiW5a/Abh56
-	WubRBgG8OiKqjvKbJuPWBPS6FEhLh12AZM7BSlE6WSpfP38ZnT5+nWKA1X11IgiygKaicro6+lg
-	dI+ENOPrxloHO2u0tuwDUxKN8AGuhpOaLJ4YFHvogDaWvK/5EjHBR2CibwJb2RrOTUuJ5B80GaO
-	z2B5qMtdhmThoac5IKmQeqPQBu3hSvXGgbGJ7Jdb7+LsXHH75lnp5KivaKMjRfQr25ppsgRZ5Vc
-	bYNCjvsTHv0zXO1+erXNlWV3bc5DQoUgjzNwT7q6zcFy3bv3ECBhjpDBNilPr4ptGItEQQrEYsy
-	fFm4UkCwl0g+e5Z2rJvB77GHX13mOPcfuTzCfcc1EFrISAMjXvlrHHzmd3ECbc0L9yZRwpfFYqJ
-	hf+TT6EmzDeAnoB5H+xcXYCroQC7fRLvisuoKx/ekO/NVt
-X-Received: by 2002:a05:600c:828e:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bb8878702emr257260805e9.0.1795443037480;
-        Mon, 23 Nov 2026 06:10:37 -0800 (PST)
-X-Received: by 2002:a05:600c:828e:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bb8878702emr257260265e9.0.1795443037023;
-        Mon, 23 Nov 2026 06:10:37 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c43563esm23666814f8f.57.2026.11.23.06.10.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 23 Nov 2026 06:10:36 -0800 (PST)
-Message-ID: <2f7e6a9d-1d8a-4d8f-985c-b25149c62072@redhat.com>
-Date: Mon, 23 Nov 2026 15:10:35 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNrV4sZV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285311F000D4;
+	Thu, 26 Nov 2026 14:30:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795703443;
+	bh=eRUX/5S9UOo+rDRG4Qm3COyRot6eWYZZm9uVcRV35C4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PNrV4sZVaMwPiTWaAPN/jV1TEtbkNWx8sp9FnI97H0TV3XVekfpapC7GpMVueyiXq
+	 Dy0kpa+BBXVKWxbesxMsNvJfNyry3kOTqd/AB7W6BL7hygjs+qfnQ2U6ZccWEbEUsD
+	 v1Hnt54QynemBHHscnUCj+9iV8egANrb+vTGyUjLCWK9/b9qkW3EahL3rdV4L9NX/Y
+	 +J+byAfpQbrN1XX7vy7+6B8W6ofeOAjy61q8QzrZldwrtmfAR1tz0IKUH28THKbHi3
+	 3myyitBB906eFIiUjDez8HSr1SaeoDjs7xOmid5xhmrSmnIxdJCsv6JzU56s4yQFXl
+	 PKoBIyyOM6Hsg==
+Date: Thu, 26 Nov 2026 14:30:38 +0000
+From: Simon Horman <horms@kernel.org>
+To: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, linux-ppp@vger.kernel.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
+Subject: Re: [PATCH net v2] ppp: serialize channel operations with unregister
+Message-ID: <20261126143038.GB31322@horms.kernel.org>
+References: <20261119084333.371234-1-26031212468@stu.xidian.edu.cn>
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -112,38 +59,54 @@ List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] ppp: serialize channel connect with unregister
-To: netdev-bot+sashiko@kernel.org, 26031212468@stu.xidian.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com,
- qingfang.deng@linux.dev, 25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
-References: <20261116122750.23294-1-26031212468@stu.xidian.edu.cn>
- <179505889320.3136.16828129332871650938@kernel.org>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <179505889320.3136.16828129332871650938@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119084333.371234-1-26031212468@stu.xidian.edu.cn>
 
-On 11/19/26 04:28, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+On Thu, Nov 19, 2026 at 04:43:33PM +0800, Haoli Zhang wrote:
+> The channel unregister path disconnects a channel before clearing
+> pch->chan. A concurrent PPPIOCCONNECT can observe pch->ppp as NULL while
+> pch->chan is still valid and attach the channel again. Unregister can
+> then clear pch->chan and release the channel while its clist remains
+> linked to a PPP unit.
 > 
-> Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
+> Serialize PPPIOCCONNECT with unregister using chan_sem. Hold the mutex
+> from before disconnecting the channel until it has been removed from the
+> channel list and marked dead. An in-flight connect completes before
+> unregister disconnects the channel; later connects see the cleared
+> channel and fail.
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> PPPIOCDISCONN must use the same mutex. An in-progress PPPIOCDISCONN can
+> clear pch->ppp before it has removed pch->clist and completed
+> synchronize_net(). Without the mutex, unregister can see pch->ppp as NULL
+> and proceed before that disconnect has finished unlinking the channel and
+> waiting for network readers. Taking chan_sem in both paths makes
+> unregister wait for the disconnect to finish before clearing pch->chan.
 > 
-> - [High] ppp: race between PPPIOCDISCONN and ppp_unregister_channel()
+> Bridge establishment must also be serialized with unregistering either
+> endpoint. Hold both channels' chan_sem mutexes in a stable order while
+> establishing the bridge, and reject channels that have been marked dead.
+> Unregister holds its channel mutex through unbridging and marking the
+> channel dead, so bridge establishment cannot pass the teardown step and
+> leave a new bridge reference behind.
+> 
+> The transmit fast path is unchanged. chan_sem drains channel ioctl
+> callbacks. ppp_disconnect_channel() removes the channel from the PPP unit
+> and waits for network readers before unregister clears pch->chan.
+> 
+> Fixes: 6a196e83a1a7 ("ppp: disconnect channel before nullifying pch->chan")
+> Reported-by: syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com
+> Closes: https://syzbot.org/bug?extid=6b18da3ef22e33061add
+> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+> ---
+> Changes in v2:
+> - Serialize PPPIOCDISCONN with channel unregister.
+> - Serialize bridge establishment with unregistering either endpoint.
+> - Clarify the chan_sem comment and bridge lock ordering.
 
-While the above is arguably pre-existing, I think it should be addressed
-in the same patch.
-
-/P
+Reviewed-by: Simon Horman <horms@kernel.org>
 
