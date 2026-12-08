@@ -1,74 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691099;
-	b=nfTULUXruhRvV6bZFaXI5tGykoNn+SOelwM6IO43pXhrfQv7fEDIru4nSDed4VLxgZ1W
-	 0BKiLTyV032kYbppXBCrBMXQ05dlsGJquokiu6xfsogULTTCDMRl0sD62S+jakFs46Bbv
-	 JAZiCRInSfDDvHZoWCBbk1giVEWml+n3F02Wx3NEQZyF3ybW/7UmV0rF6twGasNZB/DcZ
-	 LVAK3QPnd7Ir4QcR4mlaWs6iuBPmM1jrsCkGjgiPcsaEgQgKG1lcu1KnCvpg+KzDWDaI4
-	 1pgneJyS3Y/77Ws6Tih+BuCnjXzDn1UiEMcP7Vv3rDYnPxGhx9ttEBlcGlMZiro3/Uw==
+	t=1796710379;
+	b=hz+c0nYs6M5RoitLLNEr76iGz/fBOxwDPQkrcqLSys2DhMvh/3C1TH+ItY0QIx9yilgy
+	 DgH3VfuXh8/a72nqGP+U7HB2H+V3qVirB49N0wFuSM4kjBgTDrVMaLS3EcBpq7a24/qeR
+	 CwM1B9XXvHVhd8d3Jwd5pEACiAHSV8qCwzno7pTIKDQilVB1C2Mz4B4wQaNQUWR/wttHL
+	 XQEY9XU87FdfZ7SyxI0tnhYH7+lQGcKMPeMaK9dm+pFveOiZ5EIrS3ZSNGFd60mT9jQyd
+	 XLnpzeltU5PNeQpltb/O+ae0WkEq6OpH2BPHUSIfUxlalAGBuPWyVJfl2CfRsldnkkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691099;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
-	b=ClLMFpTF4c9KHSWfWv0SoBm7cwKRLWg2AZpoLH+C/d+4+wZWP5yjFn1JnjG471QVpqAN
-	 FZCKxXWkN0QQsOEQyznbBd80i7uM4MfY9xrptf44zIzPlnkH0/haOaDGlGf3KzacNjbEA
-	 rG0tXNaaxDHo0BYD6Ui1fzHAIgyHUCZt4YBiBaf6ucV5h/UOgG1N/tJkaNkIBHfqk4Kph
-	 yTRvdoNd0JTjkRx6KK2m+qMcOwBaK9I0tFKsG12+mzWe2sB3lb0mSjhaX6qtOQe9Z86SY
-	 XUmMhmka2QI4kQ46RozzhaMHPJR0qLUYAmnv85iX4rlawrHRCyCbzIO6187/5I9qgIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796710379;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PfVlKXsIBkXmuBFbMBsBtdOCZ/C4mY8trExO1ILsRuk=;
+	b=26n45sWjF17fmAGd5OqlZgC7HCYcrUlvUP1VFb4qJzL5Yq4Z1eM7jXgyjss3mTOHNMBe
+	 bQudfavWqqWcw+byc1JQejOAELchWwxz6Gcd/3ruDj2zoYkaSisCFDRzg34/pGnON1O9M
+	 TboyQGtxBjxqYyXXFfkQtAmXKzYHbkugMaa/JonPncxlboLYlvD/zwvLHzsYxv/AK2+hA
+	 Jm92GlWMQ7GZomu4S402kKB50M7YnZyfqrA0/aUEKHC72CK1Fy07wuLdw/ykajB+WPBqh
+	 Sq7FtnfOwyf4/RfdZIayoO/DLqjfEHXYzLVOLLOgt10zsh8ma4TUBjoZMUHmEOxzB/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kYfPvaeV;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGuNbgSa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FA9E606A31D
-	for <linux-ppp@vger.kernel.org>; Tue,  8 Dec 2026 00:51:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FA9E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33AA0606A32D;
+	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kYfPvaeV
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-946038e22f5so56639485a.0
-        for <linux-ppp@vger.kernel.org>; Mon, 07 Dec 2026 16:51:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796691097; x=1797295897; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
-        b=kYfPvaeVHKYj6uIkdlDnxN1OV9XISJC2K7I2kLJlV0yee7CASa7r5FU6U2lWT6liI5
-         nSAcCREuEFjOjXUXkFb79bS6I74g/2awWvbaC6lZy2ecTcJ9sKVwsbr59Gb9kEwnIJ1A
-         WQdUYc67z/MePlb01VNN1BEsgk5PfrkHZXyf4G5kXISNhxHv4YxohTSxqQg6xvlBUWgL
-         O36kQczEHA5gg08oi4QXUyacYG5QTge1XW1MfAgitcutNymUU085xqy4UcDQ+QOLmGlD
-         y3SBvpLMJQVLQRO9ZXx93FaiyLZ5ArwkNWUIbsexlJp0/5CEhjvaCG4v/nlPZiVnUoQw
-         TTyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796691097; x=1797295897;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZnMhCxZXwM8MQR24/9w09eoGfloMXvwU5GSiP5fLBOA=;
-        b=n2rJ9ao4n5rrlIwiHHw0Ph4Hv5ZfmP/zKbPDfe3PKIPt+5xtUrEVjHHYA32hxijKnt
-         xa8v6YmXnIGc/qL/51JdPaSDH3HPvYkuF7z5b6+fiDYMO39+Va2CLHuM6tWCuQuYzQ5J
-         3AKlyPNzXfT0yaqg8Xb7JGAaX09XKKpM3d1rqhmtujmHfbbND/KCpbTBxw245nqiyl+R
-         I4G7C7nC5m4SIq0KWVzcWeMLJ5ZraUw5bReZb03I/dyqwRb5BXq8zcuBGrIgFoCHeQd/
-         oyz+44dTODFo1AF6bBFVUKmhGHv0IJn+RKWuZV7W2gUgNZ0k9FmXtQAbAwDveASUHzEN
-         bISg==
-X-Forwarded-Encrypted: i=1; AL+hErEtiQD+5O0LFRBFq9IU3zkswOu09shdZmRjIhW6q5XLdClHZy9TXkbgtJnA6HzCTjjm8/c6j+Xm5QY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8qvFVwUhhCr1bBB3HQETtxn9C1Ui01fM0Rc1kJjBGm/dqVVjA8
-	KC2yBtrzXJLBpi7cZPO26V9Jz9Y2Q+16GqzPUx+6jGhUcTdRkwnFhTkmCjJR7kJgh5PIMEWnv0P
-	OjcFP8OdHMg==
-X-Received: from qkkc14.prod.google.com ([2002:a05:620a:11ae:b0:945:c201:990f])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2913:b0:949:57b4:387a
- with SMTP id af79cd13be357-94a827e28fdmr1867038285a.36.1796691097123; Mon, 07
- Dec 2026 16:51:37 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:51:36 -0500
-In-Reply-To: <20261129144319.1489366-1-julius@bairaktaris.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGuNbgSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EFD81F0092B;
+	Tue,  8 Dec 2026 06:12:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796710378;
+	bh=PfVlKXsIBkXmuBFbMBsBtdOCZ/C4mY8trExO1ILsRuk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bGuNbgSaD+rV96a1Ty1rtUf3T2bPrX7/lNq6HYBM29H0vT+hLZsvio/NfIIM/mBm2
+	 /I+0iQ5LGOdep6LcyRQVc04D/SB16u4UInY7QDJA2kF438D1OvCjh3NQBMAFK4Jah7
+	 DzCNGMwJQCkt2Qe3M8XSZMOyH06D8zoe4xKhcGDc=
+Date: Tue, 8 Dec 2026 15:12:53 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Daan De Meyer <daan@amutable.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	linux-bluetooth@vger.kernel.org, linux-input@vger.kernel.org,
+	linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+	linux-serial@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+Message-ID: <2026120809-stubble-disloyal-f8c7@gregkh>
+References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -77,76 +66,42 @@ List-Subscribe: <mailto:linux-ppp+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261129144319.1489366-1-julius@bairaktaris.de>
-Message-ID: <willemb.2165ee791c178@google.com>
-Subject: Re: [PATCH net-next 0/3] ppp: transmit data frames without the unit
- and channel locks
-From: Willem de Bruijn <willemb@google.com>
-To: Julius Bairaktaris <julius@bairaktaris.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Qingfang Deng <qingfang.deng@linux.dev>, Guillaume Nault <gnault@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Haoli Zhang <26031212468@stu.xidian.edu.cn>, 
-	linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
 
-Julius Bairaktaris wrote:
-> Every data frame sent on a PPP unit takes ppp->wlock in
-> ppp_xmit_process() and the channel's downl in ppp_push(), so CPUs that
-> send on one unit at the same time go through the channel and the lower
-> device one frame at a time. On a router that shapes its upload with
-> cake_mq on an ifb in front of a PPPoE device, the CAKE instance of each
-> CPU dequeues into that one ppp device.
+On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
+> Hi,
 > 
-> Patch 1 sends a data frame straight to the channel when none of the work
-> done under those locks applies, for a channel that opts in with a new
-> lockless_xmit flag. Patch 2 sets the flag for PPPoE. Patch 3 adds a
-> selftest that sends from every CPU at once and compares the PPP and
-> Ethernet counters.
+> ttys have no way of being told that a single read or write shouldn't
+> block. IOCB_NOWAIT is never looked at, and the files don't set
+> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+> io-wq or issues it inline once poll says the tty is ready, where it can
+> then sleep in io_uring_enter().
 > 
-> Measured on the bench: on a Xiaomi AX3600 (IPQ8074, four Cortex-A53)
-> uploading over PPPoE with 8 TCP streams, shaped to 160 Mbit/s by cake_mq
-> on ifb4pppoe-wan, the router's CPU time fell from 24.2 % to 21.0 % of
-> 400 % with patches 1 and 2 on its 6.18 kernel (three interleaved pairs
-> of 60 s runs, 23.8-24.8 % against 18.9-22.6 %), at the same goodput of
-> 149.6 to 150.0 Mbit/s and the same latency under load.
+> Patches 1-2 are prep. The line discipline read and write ops get the
+> kiocb rather than the file, and the read op becomes an iov_iter based
+> one, which gets rid of the 64 byte bounce loop and the cookie
+> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+> failing a nowait write with -EINTR because io_uring task work is
+> pending, and patch 6 adds a selftest for the io_uring case.
 > 
-> Patch 1 relies on ppp_unregister_channel() clearing pch->chan only after
-> ppp_disconnect_channel() has removed the channel from ppp->channels and
-> waited for a grace period. A PPPIOCDISCONN running at the same time lets
-> the unregister skip that wait today; "ppp: serialize channel operations
-> with unregister" closes that window:
-> https://lore.kernel.org/netdev/20261119084333.371234-1-26031212468@stu.xidian.edu.cn/
-> 
-> In a 4-CPU KVM guest, pppoe.sh and ppp_async.sh pass in five runs on a
-> KASAN and lockdep kernel with the series, and two rounds of stopping the
-> client pppd while one TCP and one UDP sender per CPU transmit, then
-> reconnecting, end without a report.
-> 
-> I used Claude (Anthropic) to help write these patches.
-> 
-> Julius Bairaktaris (3):
->   ppp: transmit data frames without the unit and channel locks
->   pppoe: transmit without the PPP channel lock
->   selftests: net: ppp: send on PPPoE from every CPU at once
-> 
->  drivers/net/ppp/ppp_generic.c            | 85 ++++++++++++++++++++++--
->  drivers/net/ppp/pppoe.c                  |  7 +-
->  include/linux/ppp_channel.h              |  1 +
->  tools/testing/selftests/net/ppp/config   |  4 ++
->  tools/testing/selftests/net/ppp/pppoe.sh | 83 +++++++++++++++++++++++
->  5 files changed, 170 insertions(+), 10 deletions(-)
-> 
-> 
-> base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
-> -- 
-> 2.53.0
-> 
+> One behavior change to note from patch 2: with VMIN above 64, a
+> non-canonical read no longer returns after the first 64 bytes.
 
-Please address or respond to the sashiko reviews
+So the goal here is to use io_uring for tty connections?  While that is
+cool, who actually needs this?  Are people doing lots of tty connections
+that they care about the overhead of a normal read/write?
 
-pw-bot: cr
+Ok, as I write this, I guess cell modems would care as that's how cpus
+are tied to them for network data, but even then, the overall speeds
+seem quite low to require io_uring.
 
+Anyway, sashiko turned up a few issues, if you want to address them?
+
+thanks,
+
+greg k-h
