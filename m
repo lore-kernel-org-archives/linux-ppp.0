@@ -1,61 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.78.21.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979075;
-	b=z9i9PC1S2RAREjaKPVjerWX/7wxQCAsnfi7wVP4tjP8un0OyaVT2hO5h+NECesZrLHfD
-	 HAopE1BqolynhVrXO/2pBJCJ3ndxThtYCfjMSdmKEQeSIJWoHT27lsiQ6tXsK/4EUWhkX
-	 UCdqc56YfXYenJJviqnpKw4a2O9Hg/FNQA5Yp1ZYkUDnS+G0uvltjA/wZHHyqc9vYyyP6
-	 IzvmIGh53IvsNk2iyIJ1PjSR4PUnrLgnI7VZxTYceRUc2SQs4F6eyT1sMpzbv3txa+HZj
-	 zriEMbdMug5ecXPMrCyH9d6RrSarylzdGho9q+l22ljBVhKv8RmfiFMjD4NNDzuA+BA==
+	t=1797014322;
+	b=S4otrcxZ2ZQw+WoB1pEnrWrsDdQzFyupDYUgLxmodY0l696k0skYGWr8b64v22K5+Kk0
+	 6uLZ2lxntP0fPABOr7ZOC7jSbkDWrSRFNjoJN7nzTm3eKGJI1W6798tn7/AIVUdMtiLIF
+	 7I6HymRjASb6zr1NED8rDyqX8QtTK4GzhxlWYa25Hola9HHMO+TwbKZL7eMzfYbdME6RQ
+	 UQdTq4kF10hxms+Y4Z0hiOxmeF8vaYMegPrgALi1XBUWEl4kXkKMmyaNMzLA5AC8Qcaf3
+	 8Z2roD76TABI0DND6TTKaiK7nk6HGwSGc7rPYQG+RuXVQXtwS8TBbZ3HiOOu7xJFhhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979075;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=WgR2GtYs56vvra2wKzzMqjIfDzz5Sb7acZl4I5nFapE=;
-	b=oryKp3qxkxYYLwWiJtsZYIU6AS5uWIJu9u56GVcerUNxhlWWO8Re0+lE7y0Sal8yN+z6
-	 gQkWP9aPXbW8+F/HFPDlJ2wUxmxlX2TY2MT49GYhfnp8YMl8t7Lntktyl20BAY3QLsaqr
-	 L10Oi8PFLlpIsqZLHlKEUrUxG2/fx0LvHkIgcHBxUq2buZE6MHXlEU0VDQokIYX2VzLK2
-	 0Mca6IzDigwhl9V7IIYCL86UptBIVLTJz9JH5MhzJ+bOaBQmW5jDtPwUNEUbH3gpr/edW
-	 MZbjEqN/7SzIbgk+De5SJwkN5MH+f8Ihg6ixQJ8NwBJnQsH6OW514xtQFtyA2ssoGHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014322;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=p2FYdyxy4t33F9AaxCKN1J4ft1DybGisOzVGPMsXuhM=;
+	b=dLiS7yZafeug5m+ZKb3b0U6X7g2H1rlwxySnC2JrS1zeIUwWluvp8xaS2eA17Jl7nGlX
+	 cwzkhJzmOivCgmbJ4ZULSY6J67NTWCA+NzzDhXqbTRp0FtDqMmX2S8JMTFYZLOC9G0Ost
+	 J+8L3KmBPJT0oibCqiTE1WOvx6ADLNaq5DTehHVtP2jbiBU9spxEZ8bP/KOqjKub7xjun
+	 39ROtvEppZi/cTXBsjEXpvUBDzWwz6j3vg2o+QeW6prhjK9gs0Tu6rsEJVwoOF22jcvzA
+	 gi954wmXCk2ecO1t9HhrFzA3cDT89atvfgWpJqzIjmlBahSDzh/UId09IFpCcrXwa4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=sTuDa1Yt;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=RbsLEoPV;
-	arc=none smtp.remote-ip=23.251.234.100
-Received: from e234-100.smtp-out.ap-northeast-1.amazonses.com (e234-100.smtp-out.ap-northeast-1.amazonses.com [23.251.234.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=workingcode.com;
+	spf=pass smtp.mailfrom=workingcode.com;
+	arc=none smtp.remote-ip=50.78.21.49
+Received: from carlson.workingcode.com (carlson.workingcode.com [50.78.21.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886C9606A698
-	for <linux-ppp@vger.kernel.org>; Fri, 11 Dec 2026 08:51:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886C9606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=sTuDa1Yt;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=RbsLEoPV
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796979073;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=WgR2GtYs56vvra2wKzzMqjIfDzz5Sb7acZl4I5nFapE=;
-	b=sTuDa1YtguDnBjj+KOtoF8YNBgKbRr+Avqm1eOQdslDsntB3Uz7VllLsQXhQQ0Nt
-	1EK4g5L6iBGTyCEBsy7UkpQvREZM14/p9JeHdX0unL4WwdiDB0+efW8LuKJRmp9ycBw
-	DL4m0DqyoX6oM0nEhgI4GFn8XnrcJ96Wq3/dSco4TP8QJssOxf/gb8YvFICgceivIsT
-	p+VdjgEoo52m/OV5dA1AG+ZzEyhiSG6DfIizou9UNL6B9aVfgpxV5mA+y1WJawMFauJ
-	sJMErt18K6f4d2mqB/Jtv4QP4dJxAF4kwHVw4kYv4ncDhM4oKKxcLZWJwqbBweSqXYk
-	0vGtzvcYMw==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796979073;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=WgR2GtYs56vvra2wKzzMqjIfDzz5Sb7acZl4I5nFapE=;
-	b=RbsLEoPVh5b71TWDOQzhsvxnX/5h8IKFyV7IALh8k6SnhyelDCktYzgzzJGeG/NV
-	dsUopZLl7hsidmJc+BablaE3Tid+hStspqCA6GaYjGWeh3lCqeyO8XHQHbhpOj6ihtX
-	p73sVJZZZdDWoPiier4c9lfFQ0JKEjk9SOVn353w=
-From: Customer Care <care@chinamailservice.com>
-To: linux-ppp@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8C?=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F38606A31D
+	for <linux-ppp@vger.kernel.org>; Fri, 11 Dec 2026 18:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F38606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=workingcode.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=workingcode.com
+Received: from [192.168.254.12] (ryzen.workingcode.com [192.168.254.12])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by carlson.workingcode.com (Postfix) with ESMTPSA id AA7591E200BB;
+	Fri, 11 Dec 2026 13:38:32 -0500 (EST)
+Message-ID: <0242a22d-81e2-4711-b849-c73821792c7b@workingcode.com>
+Date: Fri, 11 Dec 2026 13:38:31 -0500
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -65,24 +47,35 @@ List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a2644ca130-0c91c040-a5cf-4252-b712-889da518c8e2-000000@ap-northeast-1.amazonses.com>
-Date: Fri, 11 Dec 2026 08:51:13 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.11-23.251.234.100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] ppp: retire BSD-Compress
+To: Qingfang Deng <qingfang.deng@linux.dev>, linux-ppp@vger.kernel.org
+Cc: Paul Mackerras <paulus@ozlabs.org>
+References: <20261211040148.10675-1-qingfang.deng@linux.dev>
+Content-Language: en-US
+From: James Carlson <carlsonj@workingcode.com>
+In-Reply-To: <20261211040148.10675-1-qingfang.deng@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello,
+[Trimmed list because I don't know who 90%+ of those copied are. Feel 
+free to forward this reply if you want or need to.]
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+On 12/10/26 11:01 PM, Qingfang Deng wrote:
+> Retire the unmaintained codec on all architectures and remove its build,
+> configuration and documentation references. Keep the UAPI option
+> definitions and compressor registration interface for out-of-tree modules.
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+This change looks good to me, both in intention and in actual 
+implementation. BSD Compress was more or less an academic exercise when 
+it came out - as far as I'm aware, it was there mostly because there was 
+an RFC and it was easy, and not because there was any significant 
+deployed support in the industry. (The only support outside of pppd I 
+knew about was with Annex terminal servers roughly 30 years ago.)
 
-Kind regards,
-Customer Care
+So removal is good, and leaving it in ccp.c so that ccp_test() takes 
+care of it makes sense to me, at least for now. Deflate might have a 
+little more traction, though, honestly, not much.
 
-https://us-east-2-account-notice-4daf.s3.us-east-2.amazonaws.com/account/su=
-spension.html
-=E2=80=8B=E2=80=8C
+-- 
+James Carlson     42.703N 71.076W FN42lq08    <carlsonj@workingcode.com>
