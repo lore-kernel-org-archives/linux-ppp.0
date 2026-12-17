@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336447;
-	b=HQXg+a05lGefJ5mUbGs7B2wtCfB3QFvYrmTlcTp2gN3NRtATLbhmYA+S6sJHYoa6LYM9
-	 ZPVU6Jkpm8/BiLVj38BkLRT/+Kh9GH7abNBxFCBjiydnb8eQbq0PYxFkhGpTQWPdhU7ht
-	 nLm+s7AW18u9RrzlYoH/lalpyKdfE8Dgh5tXDMcDRc8RpYbRy3RysoOrP7srM4MQqGBl7
-	 zTcVR12cly0m7OuV4dPU2mG49/L/O3tCHnES65vfuUKSqMFKrQLQcfqfaA/mnid0bdAzD
-	 ETjFsOCGqxbJnZJMmMUS9wKcmyFU+ZcucnCZVySoGr1KNwwoHGpyjCZFHqEzFX77vtQ==
+	t=1797498345;
+	b=elxMklJ+KlHYEGMWJ/0+GUdhfDnJ+BJ6ooayU2pTidpwaOZbhVRbZieTFfAEmvf0W10r
+	 G9N81D7NpYKu8qlxS8eVuSIfvEKEb1X7dzTKBu3tvYFf790aNMrMCXbpZSaq6xy4S/f84
+	 HJVM/uLvsnv+GVEXWSqbAbK2qLRm55SVpYIbK9mCz2T7jPX2tTcvqUOZsQF7f+AHEUKh4
+	 fLoUV9ytdjMgla+CF6kIQ7OwvpjcsNCH2pw7RaflF7w1wRIstb8vId1n+LNct5+oewKTW
+	 jN7T7I2UjsyOC72zbjDRPrL3nyjUqfD46QX2V8KvBk1TVRl0vLdSs+B/sAe9jPEGrGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498345;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IfGqqKzy75qfbr0X0ss9p9oC8JTgHW08HCnLx3oI1Fs=;
-	b=XnjgkS1GOKtFvZ/XRVVg9++OI20WaojgR53rOuoTN9pWKhuut7/+kqBLilg4DTFave4D
-	 XjpubuUjtjbdplTe+Yyehy4hb5JqWhkUAuLup3tWGs8eKUE+YB7oSf7sZo/D28YZoo/yx
-	 KxVju4b7JXy2YWAIRpNqKduxlWyNLAzdd4ApIZNpkF6Nrnju5/AtUMw5KXlSWASefhAvw
-	 YvZbL4qxhBoJuO5S5cRi3PUdPd3n+biczLJR7o2uXwe8vkXblxhKoUVZ8RBSDiawS4Yml
-	 rYNbsaC6n7EBTWDWqhAUTrBmUnFBrFRKBDJTLznX9sSGLm7mEMCDtmvNDnuU8CRO6SA==
+	bh=9jX0THdBxnQCXyeFdVmHTRKW1gMfaJ8oliW7sUIhu2w=;
+	b=djtno4hAkTcv64I1zMBrriGEGicQCPmFNrxwXMUFhsIFQR65qHlmWRzYmeHmRFT2PEJa
+	 CW6OqX0adGWQ0gPsVK9wNBNGshY9Xn7TkJwpWha0BVq0tFm65otsyibX5+IN9/Gri0JdP
+	 nEY81ZKJ11sKUJgOP6enuNdeaYrCKXQYX3gx0EfYzmHAq7iWlhM1WL3sysxhU1/5Ehvfl
+	 MORzfCABzuC1hs8un8B6H1Ad28+8K6AW1M/UziDiciWD8L8vvp0CkC7K1nUwDboIrsaVm
+	 ph/aZiLB+TwugKJkxBuwK7IzGZ0aUlsaaag8HJ30Nzpqi8u7N1ZKDZnu6uM8Tc1bBeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=juxai4V1;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wafWdOU1;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61FC606A322
-	for <linux-ppp@vger.kernel.org>; Tue, 15 Dec 2026 12:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A61FC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF4B606A31D
+	for <linux-ppp@vger.kernel.org>; Thu, 17 Dec 2026 09:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EF4B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=juxai4V1
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f01f296937so5113175ad.3
-        for <linux-ppp@vger.kernel.org>; Tue, 15 Dec 2026 04:07:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wafWdOU1
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-386a9c93b4eso375939eec.1
+        for <linux-ppp@vger.kernel.org>; Thu, 17 Dec 2026 01:05:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797336446; x=1797941246; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IfGqqKzy75qfbr0X0ss9p9oC8JTgHW08HCnLx3oI1Fs=;
-        b=juxai4V1NXRiDvUAxt4vZE4mEtgtvZZszhpzOIXtpwixCtKnSY6pKmYjQBGyJ9F83O
-         YOUreuApzmmfUed7FRNfb+OifijNOPbSY0/WQJjae7Otu2xmcCQt0xEh2D/5lA1XBlIb
-         JSwRHs1AyGJaLCVcxgMTnzvp99Wqh41WGIkJIEdbLUSBfLPVVXBJr6n3PtR7rOEsc7zS
-         r4eKwi1sZ3KgHrTw4/cwov5CAmilMXYYS4Cv6Edu8+wfK3PvpXLJcKVoETbDqFdU1jhh
-         zS5z7aXMdbVViIYq6dttDhYqBDTDb1UoEeCzahztkmih/OPSQb402cNo6YJfKuoBaEk7
-         YFdA==
+        d=gmail.com; s=20260707; t=1797498343; x=1798103143; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9jX0THdBxnQCXyeFdVmHTRKW1gMfaJ8oliW7sUIhu2w=;
+        b=wafWdOU1IvGQvrYIAJS173iP8I242Oq8OovWY0YYtC3cm9t+4JBl5kGczpOP3W4Ym8
+         q72eFtsKcLslF4RIIT1UtC8CYGkiQ/WxLPqNoQ+bP8B4B8dFjoU9rH1IBVsPqeFiNXsY
+         cfW4a/L0ie2TSY4anlO5/M7vlR0mmufdOkqUZTxbQbXMDNf9EBQrmWorGhDaZ0+/QUZs
+         DpHOjQwV5b5FrpQRQZh+Lux1tPoq2tzHgpCVUhwbWMOOajcvqqHydIuzQJ4Mt6sfHp6s
+         8rV0rW5MeQlUnkZR/1AxyxpHj6z+TDcmVTmcSctIMxatCnDy+KtQFaLM8Pq37d4yHsBr
+         kZ9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336446; x=1797941246;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797498343; x=1798103143;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IfGqqKzy75qfbr0X0ss9p9oC8JTgHW08HCnLx3oI1Fs=;
-        b=tNZKLASpaaHb0EdvK/c/YjNtv4UQ/0f2udoYQwccKSFCv/rkcYMwcZwldnW+dCZIw1
-         ly7Hh1ZljD5Wacjxi4rvz7NF1QOSo48zoiIlF4t4GIThPNALk59rBVkcmT4kKQTpfcoc
-         boiKMDF+0DaKjoOiO74hrkzgxAPidrjdWBSlqVWz9rQ7Y+elwKYjYNxW7SRSfXnums+5
-         yXJDCfJScZ0wwA0/v7FecXhAHW/TI3jb9U0xhMu0f/oZjWZhYNO/SDtCHgMwF0TgSs3T
-         HRjapebq9YuZvpNkbiPk514djcYjQ3b678sCn4/2/ZFBnaT2I37IfpcNT/PkLNeYQFSz
-         XjXA==
-X-Forwarded-Encrypted: i=1; AL+hErEMkgjU/8n4S54EdoHlDqc3yFT0CdZVSVlZ1jzlOlT/h5C/00dfoiryWlpOWCMhn6qP5/hEP7/PDIc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqbvTxnY6Vj4u2HBjeTChBmmESzJuExGjQdi2MDSiysQSYanYh
-	T/Syv4GlCWj/3+e+PtQp/t/UfK9/F8TBogdCR0TdD5QtFETjA7gATM77MIDAM00v/C4=
-X-Gm-Gg: AZFdTZfUCvp6aH90ntXEaIP5FQ0y6/HXMka+bjmdoRs04uSzxfqlfTzHhpuV3olNtjm
-	aD0Wo+PBdrfIsoIwGFDuA3GqF+omFFZFiLQvoSx1V1cd6cq3R00BRkK76B8+0GsES+/sfVq44kX
-	8X2fVpNFlOUYpY6XPjIWLoguevF7HNNq33aPOedwQgKxSf3tP8FLia8QKFmP7/8OQoMjAItrswP
-	LIoD9nTP8GxaMBIJoFFFwNkohSRQ1jOlhfcPJvNus4MnbwYskPyW0KCKVsT7SzVu/pmfJvSiQrO
-	DsZ6RNUbcGJZ3k3SPOyfkC4CEVQYLsPVAR5NRzsNSGjO2sd7o9CNWo51c4E7rIFi5WXlUbwN98w
-	yKZfFGavXl6ge+tf9yial95RAuidKz6N/tkO1rgBcc3G9HZklKBJi9hrFA5hhQp5303ql3OVyH2
-	4NSbBHKnUIfOYtMYblURMkHarLZ4RtSEoMiO+RwifYWXyWTnZ2iosLSI/6sNrT0mRpxQX6n/k5D
-	HmEwaeyVzAd57jON55aESBKpqEvsI7+AHoROTshtpKxP3BzZEaWL5GFBKJOSEfdTY/iawrOYY7c
-	V7PCXnMDZEi2yTjuFzuMaF9lSoY7EugDk1G8dsM9nZD88PU/XkxOb/A4HgaWYzb91PggJnLjzIs
-	CWeu92ZQCTPuH1janLuadEc6N4mPwssuhR34FajN32d8cMML4
-X-Received: by 2002:a17:903:3245:b0:2f0:4f8d:377a with SMTP id d9443c01a7336-2f504803b67mr19050295ad.34.1797336445941;
-        Tue, 15 Dec 2026 04:07:25 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a2d55asm17205835ad.25.2026.12.15.04.07.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:07:25 -0800 (PST)
-Message-ID: <e9363a74-b2f0-435f-bf07-0edd9d0f0b0a@kernel.dk>
-Date: Tue, 15 Dec 2026 05:07:23 -0700
+        bh=9jX0THdBxnQCXyeFdVmHTRKW1gMfaJ8oliW7sUIhu2w=;
+        b=zCzVIeN6fkoo3xL1VPjZY8/M2lQtcGBQS/6kMQ+9hnkSt6gaP41dikcBEvjJChRciq
+         q+B77y0PaPNulmGfpQS3jseIBVTlDOFUmLY9btk0J0lRAtAdD5mSEZjM2lyAB9LeFwnS
+         qKgbY4Q6sy2LPbQ0pkPKwnygNO5vKSn7X1qroI5R4b0x6JRtD8Y1YtzWepHG0msA+9Cg
+         4l4BVT5FrumYZzkHu2DlqRZhRf0fU4ngErEMi3JB0c0bo049IuNYR/LLY11JtlOUamRf
+         9Pzl54sbX2ZODBw2jTj7/g4btLpBBP+oQhMiRDVh1bCmWn4lSNXgG6s6T2qEDugKgDh+
+         glkw==
+X-Forwarded-Encrypted: i=1; AL+hErFmAJnE5sS+K/bHXVeGbVkzsKodVWkYv8iJRsyxZXUS7yv7xHlvGFRN737VsC5pWRq5ygevgt3Fn4o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE32MYRkfKB4zWZFW3ivpeUPDUnA0x74FpT4DX0VSm6bt6tk3Yn
+	JGWBf9nbS0EwjVW5nj+hN5SQOHAji3SuO/cBIy2CpIgCn8C+wodpCOuk
+X-Gm-Gg: AZFdTZfMg3TGToQ+v34DZioYPPQhR3I+EarCLlRCMbfyV4ZsOlDujFN9uSxqZpum+AN
+	Ky0CsuYH4Z5WbBTGUrXtbxct6ZjCb9NP5nByQqc5TiKGD2rpNUAu1fGPHxICD8DiXMGkpJh4fn0
+	u+uYNONUTLrUk/6vwVUYdHUJ9an9RIdTn6WTzrloVdgTEF9R/MwAQiqG4BdtfpalgRa+cMYIL1j
+	jkpdIdhaBUycr+onSzQQCXxmZLe4CzIYObXfkbGvFro7P/zApRIUY3wUFwLvYkNGwDzMg1TJswr
+	r9mbHFb1sATsJbKqkzZMUAz71iTdY6RTCmhq08tTv7nYIHFPjQQ+fkoeteS9NUQPKsGTHbHhUjP
+	+lydRWubYxAvFNZTy/BmMqxgBkEONb74VZwLrDIEXsfGlbW5xMj8lir+4KYh91d3CBOFCc807m+
+	XUUpmGMeFMWb5ZpdXmcwWUpDxNY1qfuKKw0BfokMj58umRRz1GqZxfZ+GgG4drDEpHzuHi9rxxp
+	G3FHHrr45Hs+yynnTkaKzd7MEaUqJnSSMXXDvK9zqEWB32bO2bfV79le8Zwb32nClgUnpP6g0/l
+	ySz7ZC48ZfEl5Gb+Mh3FvqzgEY1uDzmcZzWOCe2M0GNGbwchw0j0VozHCQmEhV7x5ZIJjelZFcG
+	qaM8=
+X-Received: by 2002:a05:7300:6c2b:b0:386:cf0c:8482 with SMTP id 5a478bee46e88-38a72622cc8mr1559117eec.24.1797498343413;
+        Thu, 17 Dec 2026 01:05:43 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm6399718eec.23.2026.12.17.01.05.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:05:42 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Norbert Szetei <norbert@doyensec.com>,
+	Qingfang Deng <qingfang.deng@linux.dev>,
+	linux-ppp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 0/2] ppp: fix the stats ioctls racing with state changes
+Date: Thu, 17 Dec 2026 09:05:26 +0000
+Message-ID: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -93,60 +103,38 @@ List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/6] tty: support IOCB_NOWAIT for reads and writes
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
- Willem de Bruijn <willemb@google.com>, linux-bluetooth@vger.kernel.org,
- linux-input@vger.kernel.org, linux-ppp@vger.kernel.org,
- netdev@vger.kernel.org, linux-serial@vger.kernel.org,
- oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
-References: <20261214-nowait-tty-v3-0-cdb54db6d94f@kernel.dk>
- <2026121550-glowworm-masculine-b9d5@gregkh>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <2026121550-glowworm-masculine-b9d5@gregkh>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 3:39 AM, Greg Kroah-Hartman wrote:
-> On Mon, Dec 14, 2026 at 04:56:24PM -0700, Jens Axboe wrote:
->> Hi,
->>
->> ttys have no way of being told that a single read or write shouldn't
->> block. IOCB_NOWAIT is never looked at, and the files don't set
->> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
->> io-wq or issues it inline once poll says the tty is ready, where it can
->> then sleep in io_uring_enter().
->>
->> Patches 1-2 are prep. The line discipline read and write ops get the
->> kiocb rather than the file, and the read op becomes an iov_iter based
->> one, which gets rid of the 64 byte bounce loop and the cookie
->> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
->> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
->> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
->> failing a nowait write with -EINTR because io_uring task work is
->> pending, and patch 6 adds a selftest for the io_uring case.
->>
->> One behavior change to note from patch 2: with VMIN above 64, a
->> non-canonical read no longer returns after the first 64 bytes.
->>
->> Signed-off-by: Jens Axboe <axboe@kernel.dk>
-> 
-> I've applied these now, thanks!  Let's see if testing has any problems,
-> and if you want to address the sashiko comments, feel free to send
-> follow-on patches.
+The two PPP stats ioctls read compression state that other ioctls can
+free at the same time. Norbert Szetei reported both races in June with
+one patch that took the transmit and receive locks in the stats paths:
+https://lore.kernel.org/all/CF6F0CC7-C448-406B-8E24-2025AD585D18@doyensec.com/
 
-Thanks! I'll go over the emails and see if anything warrants a followup
-fix, and if so, send that out.
+Paolo Abeni did not want statistics to block those paths, suggested
+RCU, and asked for two separate patches:
+https://lore.kernel.org/all/f81d25c6-4b14-4e48-a230-2d41a036a065@redhat.com/
+
+Patch 1 fixes SIOCGPPPCSTATS. Besides the use-after-free, this ioctl
+can call the stats function of the old compressor on the state of the
+new one. The compressor and its state must be read as a pair, so a
+separate mutex orders the stats read against compressor changes.
+
+Patch 2 fixes SIOCGPPPSTATS with RCU. The old VJ state is freed after
+a grace period, and the stats read runs under the RCU read lock. This
+also covers the receive error path, which touches the VJ state under
+rcu_read_lock_bh() only.
+
+Neither patch adds a lock to the transmit or receive path. Both stats
+races reproduce with KASAN within seconds on current mainline. With
+the patches applied, neither shows up in 300 s.
+
+Jiayi Zhang (2):
+  ppp: serialize SIOCGPPPCSTATS with compressor changes
+  ppp: free the old VJ state after an RCU grace period
+
+ drivers/net/ppp/ppp_generic.c | 51 ++++++++++++++++++++++++-----------
+ 1 file changed, 36 insertions(+), 15 deletions(-)
 
 -- 
-Jens Axboe
+2.53.0
+
