@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498363;
-	b=AUxD5MkVW5O+Wv1yu0LASE+CQ71WMsyEVAfUzX6qP4QWzXn9aygndwf+Wq5sknjfyQAb
-	 nS6GBoOhZdB18Cy3FniR6Jt99lFNjwKeY3n7mNVpTIganfiKTP+p5hg6ff+z9fwzasIUb
-	 ICcp+wH6bume2u2EQVTjm+6XshUhoIr9eXFE1tzlREXVGmrd5aNiCum+kwHxNvASc97/7
-	 OM17AHjZSdweIJJn6ozwulB7i48kYRLBkb+ZmHXz5SVIaANvuIKKus7J8Bst2w/Pd/jQ9
-	 89mHV0arWPJlkHcHScxnjaBweB0k1CAgdtEtG1mAv4rqbmRnT4IU5302vowxr8JhmzQ==
+	t=1797615620;
+	b=OLu58Fdq7JtE89QKse5paYnf9lpr+xMNy9okcSJhOcWltXIXCUjxv6FutmwOmQP5NCFs
+	 vRddUUqyVmE+e+o14IkOD/vilNe8ha3jxK7Rci/zSe9p9iwK/0/qod7iHfG7aKlbgQ+dz
+	 NUNFuBZ9+mgRhvNlSQwPMpnKLuysQPVfeLV5MgsRsUzfW233wztC6efLGVgFD+Tzjm8lD
+	 mI29Wf6ysjEcX/5CY5UUlcZZiB5Andg6sb6Zq1eHLRDu9CU0pi/KDkexgBnyVJNRWx113
+	 paDRel9IrbbTm6HXRrpHunr3635hZ9jJyTbaADJX2W6ZjlZ2IYt1U4/ERK0NYjfFHKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498363;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kitt4xDHGpSt0ZMCz+DBLVLvQGswxVBQttSOjbwrqso=;
-	b=QnAw1yzFrJYkv4wmGdrcdnrXFDGwkZyBc9kh7QQu9RKJLTXMm9I3XiTnpla7Brrb7tPt
-	 9HCW2jWxXtVHUA4BPhS9SiCHoaLcYMTXb0G2f6DQJNa3xJRYKIU0dlhtsIkigs/Zs9wWT
-	 JREJd95yROzTSW2cNAOXZwCSHQf5gJUkQt6R13OHqh2obqGV0PteUMlVp3J4iyoygyWRe
-	 d4weljxPRzjNBr95ox7osCM/p5/yTLWLcwZCMi9TjlRgk467QRbd1fC8S2t08dMIGdi87
-	 zoeFz/3yqNIFRZn6LXvGUc2UVPkE6mZ7r/dp1Gn9DqEX6a8Eoms66UEPmisNH3W3pjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615620;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=0M0AmKE2NG3sOE5aIj+EqMFi5Vsg046JZdIBHdFVo0U=;
+	b=utom4YDZDDxSiqXIjypBb/3CeHUDlL495e4NvZLa8dBo0BYqGvpP3TY//D/SLFpEwyMC
+	 wkT1CYChGNVsHDT0bEpGsiifs3rEYw8b3qSBG9V3WfTFZihi5opgyAVneNFSe1M1vwm9o
+	 oc56hLzpeGHj16Rx/wFEpB7j9Oa56eaU+A2xobM1VCM67MfxIfAwEnrQ+06NkYJfWHLFM
+	 VtvBV3jo0yuCu3GeyeXnY9HNIi2/7ZPOeCvjYAe58cGxeyj8agPXNdz+EvlRDTwdVg1rg
+	 sOW5R/EoHTZhIisUeVwWOaRfYnOrgpo9+NzgCiJVa5uZzgdAH+/8GZdg085DykRh9KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zfChMY6/";
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F234F606A329
-	for <linux-ppp@vger.kernel.org>; Thu, 17 Dec 2026 09:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F234F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zfChMY6/
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-38753d0732aso120425eec.1
-        for <linux-ppp@vger.kernel.org>; Thu, 17 Dec 2026 01:06:02 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 185EC606A32D;
+	Fri, 18 Dec 2026 17:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 185EC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797498362; x=1798103162; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kitt4xDHGpSt0ZMCz+DBLVLvQGswxVBQttSOjbwrqso=;
-        b=zfChMY6/cvaab7kIr/auYmtEvddQSzeReExHgUIGP5FiG47QwR005H/oCJSofDKW6e
-         vU+Nki646PqLq3nlGoz9rB3m753fhx5VO0uZz3ge33gYcEE9thXa8jQEiMbcHnmmViwi
-         eKviH0FQRh2kpE2TjdKXm+vkbOJ+T7Wbq2XUE+Y0j5FVmlQANGbXcnRUyi3G4HGxVkMm
-         47aL36UtOjhll3sIK8iT3VFv6U7oF4JrXo3I55i7yOa/FqOkDVgDLvDFtBB8BKKFFf/f
-         ZXbGt/RdtoJDdh+RTH9nYVtO//xh3TGpJmXSAPTZIVfO8Re5Dd3jS+P2qOZRboqDurIz
-         RyBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797498362; x=1798103162;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kitt4xDHGpSt0ZMCz+DBLVLvQGswxVBQttSOjbwrqso=;
-        b=hqee60Kn322DQNc3+vUXxAXJLtIiHCIVPSoGBGREMNFq+4vzub8cV9ULF38DSgXAly
-         4Dx1MCDXUpBiQpiDo1i4cnic7RZ7inkZ46XGkDu0nOhX/IHb9tR+NPFZi3cSYTBkr73s
-         rDCI9JdFlNdqsgVD+efLnL4Sjph/Hs0OxKiwMQaMUToM4MnQk+5KJ6Of9X85E9AVzA40
-         BAZj8YNBu0lk7VhpYaAARCyegh2AghjWy+Uwq28BRoYKvnR6HMgKiX33Sl0gvXe9YqMv
-         g6JBK88aAbyVStJ2gr8cd7/loZh4pCoukSjoRxvmm8HatEIvj6qWR+VCI61/mMbCyjex
-         1m+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGpmrUx+o+ak43Wy2H1Q+Ablldb5B2fVn02jd90JWRVTfQ0nbjU1bCrEYoj2rFS7QVLmU9ak7oNzwU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW9E24bT+dCKAQAASxZMMsupmR6fXkkEXWTIE2cBXNyoscB+Sf
-	MhCcBwoGM0cl16O00nm+ZGuG4v36aDNWOgmHrpYqClQs7bXVoS+e5bG73TK0bVgU
-X-Gm-Gg: AZFdTZfXXw9tpBWkNgVCNCV5BDzIrS1ncoxz1Zm0ZuWqyKhy49uVDPgUZic3fIIufHi
-	RuBZSQd0M+lJQjRBhVyZ1WjGaDU4lNKtoFIBOIbH/VlIw0hwqFheIjwy74HoJr5aO1Us+Jh9MwR
-	pjtVxHsF25z7JT9oaXamr8exywMBs4c7AHt+Bngv6N5kDQqsGWg1UQkAyCAeaGhXl9SQ/UGkre4
-	PPoShe2wH0S8xvTxsrBqp27Dyf4Pis+60fBfobzLg5SyvLNOSIvZvGbueUN8tG7/4ZQOzI5KcNB
-	JH4a950vPRYRuDpDOD3jsQlW6rcl5LI66uwcRoEyWnGhOaVAFDyKyefYrAXrwKB66xBX1+5p5iw
-	DCp0vysc9pxKsDNA8ou9bCY4iDlaNwlrdWZp+AtFD7AOYhA1KKBXpqMshhQv+qw1sFJYny7r22p
-	SZewqqq2E7K04uXjwFd8WIHWXtTXGB4RTCmm9faDbI4lCxqf9DqrRgyEZQJD9I/ZwbPY63MOTH7
-	5m4OSd87spg2zQEs7LuA8Zc37imvAwjkymCWThn4KHqyxTJsb/oflP4RLSMJHQtHhdvhtkUvj2+
-	wuEdAKfNyh5yDXFmPcpqHHzmkB2sd9p8Xv/hqTXKlOyhQ0umilMtrcCoqQDoQA+jnx/E37Gc/zi
-	Nlg==
-X-Received: by 2002:a05:7300:80d0:b0:386:964d:45d2 with SMTP id 5a478bee46e88-38a725a4b6amr1564564eec.11.1797498361773;
-        Thu, 17 Dec 2026 01:06:01 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a6622fc84sm6399718eec.23.2026.12.17.01.05.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:06:01 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Norbert Szetei <norbert@doyensec.com>,
-	Qingfang Deng <qingfang.deng@linux.dev>,
-	linux-ppp@vger.kernel.org,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0M0AmKE2NG3sOE5aIj+EqMFi5Vsg046JZdIBHdFVo0U=; b=a89mp/f8zfANO
+	WqYQnZcbMFHX7sJ1EK5ZoQY01Vr/RK/0eO1F72cg/pCBmmweZl3FAVrnIKerFT7E
+	PXWAMeiBEnSigMGyGw4EQ7BcdDif0DNBLTLdxaU6bbhNpJ0ByrwciYAqyZpX2gd3
+	WbkgWwHVGcNCpavPrngPtt/Bfm2c04=
+Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:4111:5bf5:c4b8:35b6:128d:1ea7])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBmD6LVbyVrw58MAA--.22696S2;
+	Sat, 19 Dec 2026 01:39:34 +0800 (CST)
+From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+To: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: linux-ppp@vger.kernel.org,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 2/2] ppp: free the old VJ state after an RCU grace period
-Date: Thu, 17 Dec 2026 09:05:29 +0000
-Message-ID: <20261217090528.3993062-4-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
-References: <20261217090528.3993062-1-zhangjiayi1014@gmail.com>
+	linux-kernel@vger.kernel.org,
+	syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com,
+	25031212117@stu.xidian.edu.cn,
+	byu@xidian.edu.cn,
+	julius@bairaktaris.de
+Subject: [PATCH net v3] ppp: serialize channel operations with unregister
+Date: Sat, 19 Dec 2026 01:39:31 +0800
+Message-Id: <20261218173931.653590-1-26031212468@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -106,152 +64,261 @@ List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkBmD6LVbyVrw58MAA--.22696S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3Jw43Jry8Jw15AryxWryrCrg_yoWfGF1fpF
+	y5K3y7tr4ktFZYqay8Gw4UZr47ZrnrWayUGry5KwsYkrW0gr1fKrnIv34j9F15CrZ7CrWU
+	tw4Fqas5uF4UJ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBE14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vEIx
+	C_GwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v2
+	6r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2
+	Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_
+	Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMI
+	IF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUzuWdUUUUU
+	=
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgULEWslSWEXqQAAsF
 
-SIOCGPPPSTATS reads the VJ compression counters from ppp->vj with only
-RTNL held. PPPIOCSMAXCID does not take RTNL. It can replace ppp->vj and
-free the old state at the same time, so the stats ioctl reads freed
-memory:
+The channel unregister path disconnects a channel before clearing
+pch->chan. A concurrent PPPIOCDISCONN can clear pch->ppp before removing
+pch->clist and waiting for network readers. Unregister can then see a
+disconnected channel and clear pch->chan while readers may still use it.
 
-  BUG: KASAN: slab-use-after-free in ppp_net_siocdevprivate+0x785/0x870
-  Read of size 4 at addr ff110000479c5f24 by task racetest/4999
-  Call Trace:
-   ppp_get_stats drivers/net/ppp/ppp_generic.c:3429 [inline]
-   ppp_net_siocdevprivate+0x785/0x870 drivers/net/ppp/ppp_generic.c:1504
-   dev_siocdevprivate net/core/dev_ioctl.c:505 [inline]
-   dev_ifsioc+0xb6b/0x1330 net/core/dev_ioctl.c:619
-   dev_ioctl+0x84c/0x1150 net/core/dev_ioctl.c:837
-   sock_ioctl+0x75f/0x7f0 net/socket.c:1374
-  Allocated by task 4998:
-   slhc_init+0x76/0x700 drivers/net/slip/slhc.c:101
-   ppp_ioctl+0x1552/0x1c00 drivers/net/ppp/ppp_generic.c:895
-  Freed by task 4998:
-   kfree+0x1c7/0x650 mm/slub.c:6930
-   ppp_ioctl+0x1857/0x1c00 drivers/net/ppp/ppp_generic.c:902
+Serialize PPPIOCCONNECT and PPPIOCDISCONN with unregister using chan_sem.
+Hold it in unregister across disconnect and clearing pch->chan, so an
+in-flight disconnect completes list removal and synchronize_net() before
+the channel driver can release its ppp_channel.
 
-The receive error path has the same problem. ppp_input() calls
-ppp_receive_error() under rcu_read_lock_bh() only, and slhc_toss()
-then writes to the state that PPPIOCSMAXCID may be freeing.
+Bridge setup updates both endpoints in stages and can race with unregister.
+Serialize bridge and unbridge control operations with the teardown state
+transition using ppp_bridge_mutex. This global mutex keeps a bridge setup
+from being interrupted between its endpoint updates; it is only used by
+bridge, unbridge and teardown control paths, not packet forwarding.
 
-Norbert Szetei reported this race in June, together with the one fixed
-in the previous patch [1]. Paolo Abeni suggested RCU instead of taking
-the transmit and receive locks in the stats path [2].
+Under all_channels_lock, mark the channel dead under upl and remove it
+from the lookup lists as one transition. A PPPIOCATTCHAN lookup therefore
+either takes its reference before the dead mark and list removal, or can
+no longer find the channel. Bridge setup checks both endpoints under upl
+and fails if either is dead. A bridge either completes before teardown and
+is removed by unregister, or sees the dead state and fails.
 
-Use RCU. PPPIOCSMAXCID still swaps the pointer under ppp_lock(), so
-the transmit and receive paths see no change. The old state is freed
-after an RCU grace period, once ppp_mutex has been released. The grace
-period also covers the receive error path. The stats ioctl reads the
-pointer under rcu_read_lock().
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Norbert Szetei <norbert@doyensec.com>
-Link: https://lore.kernel.org/all/CF6F0CC7-C448-406B-8E24-2025AD585D18@doyensec.com/ [1]
-Link: https://lore.kernel.org/all/f81d25c6-4b14-4e48-a230-2d41a036a065@redhat.com/ [2]
-Suggested-by: Paolo Abeni <pabeni@redhat.com>
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Fixes: 6a196e83a1a7 ("ppp: disconnect channel before nullifying pch->chan")
+Reported-by: syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=6b18da3ef22e33061add
+Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
 ---
-Tested in the same way as patch 1, with PPPIOCSMAXCID in one thread
-and SIOCGPPPSTATS in another.
-  without this patch: KASAN report within seconds
-  with this patch:    no KASAN or lockdep report in 300 s
-                      (1.4 million VJ state changes, 5.7 million
-                      stats reads)
-
-ppp->vj is not converted to an __rcu pointer, and its other users are
-left as they are. The transmit and receive paths use it under the
-locks that PPPIOCSMAXCID holds for the swap. ppp_receive_error() runs
-under rcu_read_lock_bh(), which the grace period covers.
-ppp_release_interface() frees it when the unit has no users left. A
-full __rcu conversion would touch all of these users, so it is left
-out of this fix.
-
-AI tools assisted with the analysis, the code and the changelog.
-
- drivers/net/ppp/ppp_generic.c | 41 ++++++++++++++++++++++-------------
- 1 file changed, 26 insertions(+), 15 deletions(-)
+Changes in v3:
+- Avoid nested channel mutexes for bridge setup.
+- Mark channels dead as they are removed from the lookup lists.
+- Drop the redundant chan_sem around PPPIOCUNBRIDGECHAN.
+- Explain why bridge control operations share a global mutex.
 
 diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index 85115d9d3968..2b0ea26f1b04 100644
+index 1a610a1..51d6b75 100644
 --- a/drivers/net/ppp/ppp_generic.c
 +++ b/drivers/net/ppp/ppp_generic.c
-@@ -721,7 +721,7 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 	struct ppp_idle64 idle64;
- 	struct npioctl npi;
- 	int unit, cflags;
--	struct slcompress *vj;
-+	struct slcompress *vj, *old_vj = NULL;
- 	void __user *argp = (void __user *)arg;
- 	int __user *p = argp;
+@@ -174,13 +174,13 @@ struct channel {
+ 	struct ppp_file	file;		/* stuff for read/write/poll */
+ 	struct list_head list;		/* link in all/new_channels list */
+ 	struct ppp_channel *chan;	/* public channel data structure */
+-	struct mutex chan_sem;		/* protects `chan' during chan ioctl */
++	struct mutex chan_sem;		/* protects chan ioctls; serializes with unregister */
+ 	spinlock_t	downl;		/* protects `chan', file.xq dequeue */
+ 	struct ppp __rcu *ppp;		/* ppp unit we're connected to */
+ 	struct net	*chan_net;	/* the net channel belongs to */
+ 	netns_tracker	ns_tracker;
+ 	struct list_head clist;		/* link in list of channels per unit */
+-	spinlock_t	upl;		/* protects `ppp' and 'bridge' */
++	spinlock_t	upl;		/* protects ppp, bridge and channel teardown state */
+ 	struct channel __rcu *bridge;	/* "bridged" ppp channel */
+ 	struct rcu_head rcu;		/* for RCU-deferred free of the channel */
+ #ifdef CONFIG_PPP_MULTILINK
+@@ -207,6 +207,8 @@ struct ppp_config {
+  */
  
-@@ -900,9 +900,12 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 			break;
- 		}
- 		ppp_lock(ppp);
--		if (ppp->vj)
--			slhc_free(ppp->vj);
--		ppp->vj = vj;
-+		old_vj = ppp->vj;
-+		/* Ensure slhc_init() stores are visible before
-+		 * publishing ppp->vj to RCU readers.
-+		 */
-+		smp_wmb();
-+		WRITE_ONCE(ppp->vj, vj);
- 		ppp_unlock(ppp);
- 		err = 0;
- 		break;
-@@ -970,6 +973,10 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ static DEFINE_MUTEX(ppp_mutex);
++/* Serializes bridge changes with channel dead-state updates. */
++static DEFINE_MUTEX(ppp_bridge_mutex);
+ static atomic_t ppp_unit_count = ATOMIC_INIT(0);
+ static atomic_t channel_count = ATOMIC_INIT(0);
  
- out:
- 	mutex_unlock(&ppp_mutex);
-+	if (old_vj) {
-+		synchronize_rcu();
-+		slhc_free(old_vj);
-+	}
- 
- 	return err;
- }
-@@ -3414,7 +3421,7 @@ static void
- ppp_get_stats(struct ppp *ppp, struct ppp_stats *st)
+@@ -639,17 +641,33 @@ static struct bpf_prog *compat_ppp_get_filter(struct sock_fprog32 __user *p)
+  */
+ static int ppp_bridge_channels(struct channel *pch, struct channel *pchb)
  {
- 	struct net_device *dev = netdev_from_priv(ppp);
--	struct slcompress *vj = ppp->vj;
-+	struct slcompress *vj;
- 	int cpu;
- 
- 	memset(st, 0, sizeof(*st));
-@@ -3434,16 +3441,20 @@ ppp_get_stats(struct ppp *ppp, struct ppp_stats *st)
- 	}
- 	st->p.ppp_ierrors = DEV_STATS_READ(dev, rx_errors);
- 	st->p.ppp_oerrors = DEV_STATS_READ(dev, tx_errors);
--	if (!vj)
--		return;
--	st->vj.vjs_packets = vj->sls_o_compressed + vj->sls_o_uncompressed;
--	st->vj.vjs_compressed = vj->sls_o_compressed;
--	st->vj.vjs_searches = vj->sls_o_searches;
--	st->vj.vjs_misses = vj->sls_o_misses;
--	st->vj.vjs_errorin = vj->sls_i_error;
--	st->vj.vjs_tossed = vj->sls_i_tossed;
--	st->vj.vjs_uncompressedin = vj->sls_i_uncompressed;
--	st->vj.vjs_compressedin = vj->sls_i_compressed;
-+	rcu_read_lock();
-+	vj = READ_ONCE(ppp->vj);
-+	if (vj) {
-+		st->vj.vjs_packets = vj->sls_o_compressed +
-+				     vj->sls_o_uncompressed;
-+		st->vj.vjs_compressed = vj->sls_o_compressed;
-+		st->vj.vjs_searches = vj->sls_o_searches;
-+		st->vj.vjs_misses = vj->sls_o_misses;
-+		st->vj.vjs_errorin = vj->sls_i_error;
-+		st->vj.vjs_tossed = vj->sls_i_tossed;
-+		st->vj.vjs_uncompressedin = vj->sls_i_uncompressed;
-+		st->vj.vjs_compressedin = vj->sls_i_compressed;
++	struct channel *bridge;
++	int ret = -EALREADY;
++
++	if (pch == pchb)
++		return ret;
++
++	mutex_lock(&ppp_bridge_mutex);
+ 	spin_lock(&pch->upl);
++	if (pch->file.dead) {
++		ret = -ENODEV;
++		goto err_pch;
 +	}
-+	rcu_read_unlock();
+ 	if (rcu_dereference_protected(pch->ppp, lockdep_is_held(&pch->upl)) ||
+ 	    rcu_dereference_protected(pch->bridge, lockdep_is_held(&pch->upl))) {
+ 		spin_unlock(&pch->upl);
+-		return -EALREADY;
++		goto out_unlock;
+ 	}
+ 	refcount_inc(&pchb->file.refcnt);
+ 	rcu_assign_pointer(pch->bridge, pchb);
+ 	spin_unlock(&pch->upl);
+ 
+ 	spin_lock(&pchb->upl);
++	if (pchb->file.dead) {
++		ret = -ENODEV;
++		spin_unlock(&pchb->upl);
++		goto err_unset;
++	}
+ 	if (rcu_dereference_protected(pchb->ppp, lockdep_is_held(&pchb->upl)) ||
+ 	    rcu_dereference_protected(pchb->bridge, lockdep_is_held(&pchb->upl))) {
+ 		spin_unlock(&pchb->upl);
+@@ -659,45 +677,51 @@ static int ppp_bridge_channels(struct channel *pch, struct channel *pchb)
+ 	rcu_assign_pointer(pchb->bridge, pch);
+ 	spin_unlock(&pchb->upl);
+ 
+-	return 0;
++	ret = 0;
++	goto out_unlock;
+ 
+ err_unset:
+ 	spin_lock(&pch->upl);
+-	/* Re-read pch->bridge with upl held in case it was modified concurrently */
+-	pchb = rcu_dereference_protected(pch->bridge, lockdep_is_held(&pch->upl));
++	bridge = rcu_dereference_protected(pch->bridge, lockdep_is_held(&pch->upl));
+ 	RCU_INIT_POINTER(pch->bridge, NULL);
+ 	spin_unlock(&pch->upl);
++	mutex_unlock(&ppp_bridge_mutex);
+ 	synchronize_rcu();
+ 
+-	if (pchb)
+-		ppp_release_channel(pchb);
++	if (bridge)
++		ppp_release_channel(bridge);
++
++	return ret;
+ 
+-	return -EALREADY;
++err_pch:
++	spin_unlock(&pch->upl);
++out_unlock:
++	mutex_unlock(&ppp_bridge_mutex);
++	return ret;
  }
  
- /*
+ static int ppp_unbridge_channels(struct channel *pch)
+ {
+ 	struct channel *pchb, *pchbb;
+ 
++	mutex_lock(&ppp_bridge_mutex);
+ 	spin_lock(&pch->upl);
+ 	pchb = rcu_dereference_protected(pch->bridge, lockdep_is_held(&pch->upl));
+ 	if (!pchb) {
+ 		spin_unlock(&pch->upl);
++		mutex_unlock(&ppp_bridge_mutex);
+ 		return -EINVAL;
+ 	}
+ 	RCU_INIT_POINTER(pch->bridge, NULL);
+ 	spin_unlock(&pch->upl);
+ 
+-	/* Only modify pchb if phcb->bridge points back to pch.
+-	 * If not, it implies that there has been a race unbridging (and possibly
+-	 * even rebridging) pchb.  We should leave pchb alone to avoid either a
+-	 * refcount underflow, or breaking another established bridge instance.
+-	 */
++	/* Only modify pchb if pchb->bridge points back to pch. */
+ 	spin_lock(&pchb->upl);
+ 	pchbb = rcu_dereference_protected(pchb->bridge, lockdep_is_held(&pchb->upl));
+ 	if (pchbb == pch)
+ 		RCU_INIT_POINTER(pchb->bridge, NULL);
+ 	spin_unlock(&pchb->upl);
++	mutex_unlock(&ppp_bridge_mutex);
+ 
+ 	synchronize_rcu();
+ 
+@@ -754,11 +778,15 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		case PPPIOCCONNECT:
+ 			if (get_user(unit, p))
+ 				break;
++			mutex_lock(&pch->chan_sem);
+ 			err = ppp_connect_channel(pch, unit);
++			mutex_unlock(&pch->chan_sem);
+ 			break;
+ 
+ 		case PPPIOCDISCONN:
++			mutex_lock(&pch->chan_sem);
+ 			err = ppp_disconnect_channel(pch);
++			mutex_unlock(&pch->chan_sem);
+ 			break;
+ 
+ 		case PPPIOCBRIDGECHAN:
+@@ -3000,27 +3028,30 @@ ppp_unregister_channel(struct ppp_channel *chan)
+ 		return;		/* should never happen */
+ 
+ 	chan->ppp = NULL;
+-
++	pn = ppp_pernet(pch->chan_net);
++	mutex_lock(&pch->chan_sem);
++	mutex_lock(&ppp_bridge_mutex);
++	spin_lock_bh(&pn->all_channels_lock);
++	spin_lock(&pch->upl);
++	pch->file.dead = 1;
++	list_del(&pch->list);
++	spin_unlock(&pch->upl);
++	spin_unlock_bh(&pn->all_channels_lock);
++	mutex_unlock(&ppp_bridge_mutex);
+ 	/*
+-	 * This ensures that we have returned from any calls into
+-	 * the channel's start_xmit or ioctl routine before we proceed.
++	 * Wait for channel ioctls before disconnecting. This also makes
++	 * unregister wait for a concurrent PPPIOCDISCONN to finish unlinking
++	 * the channel and its synchronize_net().
+ 	 */
+ 	ppp_disconnect_channel(pch);
+-	mutex_lock(&pch->chan_sem);
+ 	spin_lock_bh(&pch->downl);
+ 	pch->chan = NULL;
+ 	spin_unlock_bh(&pch->downl);
+-	mutex_unlock(&pch->chan_sem);
+-
+-	pn = ppp_pernet(pch->chan_net);
+-	spin_lock_bh(&pn->all_channels_lock);
+-	list_del(&pch->list);
+-	spin_unlock_bh(&pn->all_channels_lock);
+ 
+ 	ppp_unbridge_channels(pch);
+ 
+-	pch->file.dead = 1;
+ 	wake_up_interruptible(&pch->file.rwait);
++	mutex_unlock(&pch->chan_sem);
+ 
+ 	ppp_release_channel(pch);
+ }
+@@ -3511,6 +3542,9 @@ ppp_connect_channel(struct channel *pch, int unit)
+ 		goto out;
+ 	dev = netdev_from_priv(ppp);
+ 	spin_lock(&pch->upl);
++	ret = -ENOTCONN;
++	if (pch->file.dead)
++		goto outl;
+ 	ret = -EINVAL;
+ 	if (rcu_dereference_protected(pch->ppp, lockdep_is_held(&pch->upl)) ||
+ 	    rcu_dereference_protected(pch->bridge, lockdep_is_held(&pch->upl)))
 -- 
-2.53.0
+2.34.1
 
