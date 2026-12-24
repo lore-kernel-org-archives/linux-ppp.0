@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798084537;
-	b=UFDOU1Ge6C8J/jFscL9lRcpj2+GenlCKIC6yVD5+7HXKQiibIBJyhqgqWFvGfmEbSIpo
-	 8D0IOyqUuhvyL0ojyzY0bgJWYn5pfTyyj9OQk1tgBUQ8gIpAPZBGsXdlnkOzVwN9mCaRs
-	 TdLp9r8TOv2C179qZLdMJ5GCaQZekDMfPTB/OmghWtCH9geN1IasfvE3mpoMsoxs2EcWr
-	 +JKUAdPsoIusmAgI9Z3tGXLmkE9CRXpHNansZVIrHfQ7oZR/EA5cZWTksOiX8WeYx9too
-	 R5RXiZHrAAlk7UD0QuIVlZPU6pjpG9mnDm+Na9m2DrKqG05A3+7Dop43/99uDFpbQJg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798084537;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zlXXJy37nA0+wB2kyWGHu8PSGQsAx393wRi3GRE/5VQ=;
-	b=PHaLYZhUE46OjVWmWbSrHEgXgQWfoNgx6OqGdTslMvZh8jh3OUCI2RGa83dUMj3YGY6+
-	 NtJ5AJV+rENlKWB6ZG2x5KXxzUpEVLbJZve6t1nhH9+i2mdxChYEcIQErskRtiHbrDlRH
-	 +7h9pmaYZyAN4BFHy2FhiPjSwbLGM/MKpcWLuBHnv1VSfqJhmk1TG1+1sYaDaPvM8ESfY
-	 OWbPFLVjDJHOD5JIXXIqo43yX0LDmuExyvFS86taBpb1t7YgvZ88EDbl5n9MCfUvSAu5x
-	 KJPE1StKGed6uya23JWKxEsDwt3cTFwIkI7UmUnqjCVtdPlVu+2aTOAHy69GtJv0URw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gOKDLF3b;
-	arc=none smtp.remote-ip=95.215.58.16
-Received: from out-16.mta1.migadu.com (out-16.mta1.migadu.com [95.215.58.16])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798103346;
+	b=ZEWAnKGimkFIKdVIv6B5U66i0DKu0MyFh9FoHAmfxSl4I1PZHBxp9Qcz+7FqVACR3Xa0
+	 D6sQrkFB0bsg1ulU4qGjwrriUqJ5mWDLyLZRLPdQebfns9iALc86VtmlBpTiV1PzOOr+X
+	 1Nm/0Swo4MsaqD0/RmVFbperid+dZCdYUJm78wS9uzzmHNrt9NgVY1i0XBAAQdODFnJDx
+	 UuZuR1RvyebWO12nZXD4CFDQHEY7NPEYbD82NGU2q81ywM+sumZosVNM5KMM8uVC/bjdT
+	 +WoWH6CX/vkUW6aE6ZTzUjKErR5k4AUPNtdyP0SrYtLVDIR46cERFynGkNlE1sRcdrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103346;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
+	b=R+eQNRB7JxPv/uOS0DsbQR4QO+/w0IHYWqBhV5D1mMZUCNz1C/4ABoDfzyrvCoK8oS2h
+	 EJ+YZVrl/UgFNFIGf651ZKENiAveMZyOeCVFJiO4ygFFp/BD2GzPTsv0jlJETe0r6I7et
+	 Kk3Qghz+Ka5o+BV2qxL8IcJ2wAEfvpUy0Dlx1ok1XMIEtfTP22Ei8CoEGw7wAGMBrsMub
+	 hKj3skPuovgzd9guukuWb2DY3F6iDUyn2DLTurWWPiUYN5uLUy4vylB2OPFw8liebiRyo
+	 AnLBolpwxI3w3vrwuL2UINaui7gGdHtsVNJEoHi5zQMm1ejwMcDh0lcEv6jI9ofPl1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBLjQZjl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A011606A31A
-	for <linux-ppp@vger.kernel.org>; Thu, 24 Dec 2026 03:55:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A011606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D333606A31A;
+	Thu, 24 Dec 2026 09:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gOKDLF3b
-X-Envelope-To: linux-ppp@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NOswXZRsLTeuXNx31Uh0/AiyuAZRwbq50xjxan8Q2s4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798084534; v=1; x=1798689334;
- b=gOKDLF3bJaoikpumP+nrCoNXbxsClKHojHyq2TSb/wmyUxnlfyWv97VUdCrkdECDH8TNukNc
- fHTTiIFQ52KTPOl0Oo/tKdXGAQWN7xlf32QTpbhfYvvLn7UzZazhgVJ6maDRrWy5ic0zo+WWf8v
- 5ilr8qMaLvXaEPaWvkxQ4ja0=
-X-Envelope-To: linux-ppp@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 81e9c491800fa8e4;
-	Thu, 24 Dec 2026 03:55:34 +0000
-X-Mizu-Trace-ID: 81e9c491800fa8e4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9ddf7223-96af-41e1-ae2b-4fbdfe3d7298@linux.dev>
-Date: Thu, 24 Dec 2026 11:55:27 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBLjQZjl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798103346;
+	b=mkhpkx1H2QX4SkWaFND6U4ALh8YQcV6CYuqWuwhBOPGnx1aPW9VpjmwlSaDJImvdCAom
+	 QcyexgiA0CH3rDGLVaNw6agTcHEGXvb1UrObBAaap6lwWMBQqWf+zt2lSjX7KglO9BBn4
+	 JbLoDI5g1YkS4s1UjsSpY1e4N0+el+YLm/9ZOSRRKyO4RGmw2Cy6RnJSpw3091ogcZ3d+
+	 AwBME1d1rv7mkQWXAt01nzkw1Nl7MoPUs4S/HHthd7ajOU4lP+HoXP2dr55XEPm90HQaU
+	 DYtSfBoVtyiPg6TPa+SuB1LrMmUKOX+AEcbO5GDig68tvsAQs6ES0Y35UmrE9ivJsgg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798103346;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
+	b=WlcGkWq0zAYvB0ZnKydI6Ph8/eH56lhhxw0I/y3xH+ymOn8koDouwPsSWjr59MSVDnbC
+	 wNvce7B5R8Xxd69Xy9pJWXVJg+WHfbISEsYK4rR40tJAsPvZ8VaIp9AvzCMwKfv5Om54e
+	 O4EoCAcUVpYY58T7VsMYnVTf/iLjrBy3oe36szSVTXfVHx5ePoiRZp3oxU7zS8pRKtlbA
+	 Zeb5SG05RNesPU2UX84G2/gwQOS7Cbphr4+l9D9SQqLWh8/tzuoTfSIXDKyRLScDK5UQs
+	 ajOWFL7pMd7wNngLiYwqtDsyoiq+FFzJw+M77lBtvh+ScrKmF364uJ4hj1+4CqnmG4Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CFB01F000D9;
+	Thu, 24 Dec 2026 09:09:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798103346;
+	bh=hI3KK16wY0p4beHy/PMRr5C8EftD84MvOKgGAGguTpA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hBLjQZjlb0exSVDGz+7sDXDBGedyrJHIA/M2G6WqH5XIshUJLmmYRIICUrrnbkv6b
+	 ekXnf+z7mO9Y4Pmq4wcSuFWofcqv+33qnwwGFrU1DBijQ4ZLvIStoSS01GEAXqKzVn
+	 ps5gM6dLtAE94ZI/DGsbt3M+24m66DnxcFp5Dn0W7Fr8d6brcGTm1oBzXSjN8n1OAi
+	 5Q6XffjoxoBurDQlOhl3Ef6CpBFf4JLmpa6wzVmdBEIg0DjmZqHi5hqE1pGMwux996
+	 6RKtE10FDG+XWlYEYBtURklt+Y5IFq+PGaD1EMYvhjAvgFWNhE+8xkVhHbkhYU2RpC
+	 al3s7qmMCPdFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CEB0E57457;
+	Thu, 24 Dec 2026 09:09:04 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 24 Dec 2026 09:09:02 +0000
+Subject: [PATCH net] ppp: do not overwrite the frag_list of multilink
+ fragments
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -58,59 +83,104 @@ List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 2/2] ppp: protect SIOCGPPPCSTATS against concurrent
- compressor changes
-To: Weibin Lin <linwb@buaa.edu.cn>, netdev@vger.kernel.org,
- linux-ppp@vger.kernel.org
-Cc: stable@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Jiayi Zhang <zhangjiayi1014@gmail.com>
-References: <20261223143831.1180197-1-linwb@buaa.edu.cn>
- <20261223143831.1180197-3-linwb@buaa.edu.cn>
-From: Qingfang Deng <qingfang.deng@linux.dev>
-In-Reply-To: <20261223143831.1180197-3-linwb@buaa.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMT3YKCAt3cAl2ztOQkMwtjI1MDE0sloOKCotS0zAqwQdFKeaklSrE
+ QweLSpKzU5BKQEUq1tQAgiJdwbwAAAA==
+X-Change-ID: 20261224-ppp-mp-6fcb68325049
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Paul Mackerras <paulus@ozlabs.org>
+Cc: Qingfang Deng <qingfang.deng@linux.dev>, linux-ppp@vger.kernel.org, 
+ netdev@vger.kernel.org, stable@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798103344; l=2882;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=uNpGjP5860GtVYYHxhRzCzKWKHsfu70iMxTro7TA91s=;
+ b=9zniERpDkvxRMYdHxV3RavXilX9AzTRqcWYJHSZJRrtQ/ZG/rG/Eab6zWR2vL1pDYJJmp+tGq
+ cbEe7Fy9CEEAG67ssWDdh+yg3/9OowHdETkV0BpcIbukP+Hs7VYwgjN
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 Content-Transfer-Encoding: 7bit
 
-Hi,
+From: James Sawyer <james@jamessawyer.co.uk>
 
-On 2026/12/23 22:38, Weibin Lin wrote:
-> In ppp_net_siocdevprivate(), SIOCGPPPCSTATS reads ppp->xc_state /
-> ppp->xcomp and ppp->rc_state / ppp->rcomp and invokes their comp_stat /
-> decomp_stat callbacks without holding ppp_xmit_lock() or
-> ppp_recv_lock().
->
-> Concurrently, PPPIOCSCOMPRESS (ppp_set_compress()) or ppp_ccp_closed()
-> can replace or clear ppp->xc_state / ppp->rc_state under ppp_xmit_lock()
-> / ppp_recv_lock() and then immediately free the old state via
-> comp_free() / decomp_free() and drop the compressor module reference via
-> module_put(). Because ppp_net_siocdevprivate() runs under rtnl_lock()
-> while ppp_ioctl() runs under ppp_mutex, the two paths are completely
-> unsynchronized, resulting in a slab-use-after-free when SIOCGPPPCSTATS
-> dereferences the freed compressor state:
->
->    BUG: KASAN: slab-use-after-free in z_comp_stats+0xf7/0x100
->    Read of size 40 at addr ffff88800994db78 by task race1/88
->    Call Trace:
->     z_comp_stats+0xf7/0x100
->     ppp_net_siocdevprivate+0x612/0x7f0
->     dev_ifsioc+0x11ac/0x1590
->     dev_ioctl+0x158/0xe40
->     sock_ioctl+0x49c/0x580
->
-> Take ppp_xmit_lock(ppp) around the xcomp->comp_stat() call and
-> ppp_recv_lock(ppp) around the rcomp->decomp_stat() call, keeping
-> copy_to_user() outside the spinlocks. All compressor comp_stat and
-> decomp_stat callbacks (ppp_deflate and ppp_mppe) only copy struct
-> compstat without sleeping or taking locks.
+ppp_mp_reconstruct() rebuilds a packet by storing the second and later
+fragments in the frag_list of the first one. It assumes that this list is
+empty. It is not when the first fragment arrived in an outer packet that
+was itself reassembled by IP defragmentation, for example with L2TP over
+UDP: its own data is then on the frag_list.
 
-STATS call should not block the TX and RX path. See:
+The old list is overwritten, but skb->len still counts its bytes. When the
+packet is forwarded to a device without NETIF_F_FRAGLIST, skb_linearize()
+runs out of data and the kernel panics:
 
-https://lore.kernel.org/netdev/20261217090528.3993062-2-zhangjiayi1014@gmail.com/
+  kernel BUG at net/core/skbuff.c:3058!
+  RIP: 0010:__pskb_pull_tail+0xe3/0x550
+  Call Trace:
+   __skb_linearize
+   validate_xmit_skb
+   ip_forward
+  Kernel panic - not syncing: Fatal exception in interrupt
+
+The PPP peer controls the fragmentation of the outer packets, so an
+authenticated peer can trigger this when multilink is enabled and was
+negotiated.
+
+Linearize such fragments when they are received. Also unclone the skb,
+because ppp_mp_reconstruct() writes to its shared info.
+
+Reproduced over L2TPv2 in a VM on mainline as of 22 December 2026, also
+with a CHAP-authenticated pppd session, and on a distribution 7.0 kernel.
+With this patch the same packets are delivered intact. A reproducer is
+available to maintainers on request.
+
+This issue was found and the fix written with AI assistance (Claude).
+
+Fixes: 212bfb9e94e8 ("ppp: Reconstruct fragmented packets using frag lists instead of copying.")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+Tested on commit 82b2a2eebc with KASAN, using network namespaces in one VM.
+Fragment list support was turned off on the outgoing veth device, because
+veth has it and physical NICs generally do not. PPTP and L2TPv3 use the
+same receive path but were not tested.
+---
+ drivers/net/ppp/ppp_generic.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index bf8885314465..4a2f31c71511 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -2703,6 +2703,13 @@ ppp_receive_mp_frame(struct ppp *ppp, struct sk_buff *skb, struct channel *pch)
+ 	if (!pskb_may_pull(skb, mphdrlen + 1) || ppp->mrru == 0)
+ 		goto err;		/* no good, throw it away */
+ 
++	/* ppp_mp_reconstruct() chains the following fragments on the frag_list
++	 * of the first one: it must be empty and not shared with a clone.
++	 */
++	if (skb_unclone(skb, GFP_ATOMIC) ||
++	    (skb_has_frag_list(skb) && skb_linearize(skb)))
++		goto err;
++
+ 	/* Decode sequence number and begin/end bits */
+ 	if (ppp->flags & SC_MP_SHORTSEQ) {
+ 		seq = ((skb->data[2] & 0x0f) << 8) | skb->data[3];
+
+---
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+change-id: 20261224-ppp-mp-6fcb68325049
 
 Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
 
-Qingfang
 
