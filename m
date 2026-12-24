@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127411;
-	b=CC6M0AuCfyIgKIOvSxrFJ/uDEQh3LFZ44Dx+9lPtFD/DbEIS5jfT1kE1xZo0PI398v4j
-	 BD2Ao+ExjUXHsJYq/lkTvPVj+rtEIlC05No4PyPr4hAJvp4zNPkfcFJX9SVm52ZzKwAEG
-	 I6pNiLvpL+UTuw/2H9hFUnQuwffeU1Rg5vHnK0/5IMU4/A0XYaKSlDV2KmbHIKH0ctmVm
-	 CqkTJm5BCxU/FQO5bsCYsOu1OlFBLa4QdU1zqDjsCFroDyv3gsfnq6DCSp5F7nur9zMSr
-	 xzg8kRAGQtwVA/nyskKPoyBnYxgHuwWlmuWVfTxAHUrmJUSHvKSkqUyxtN5hHPzf8XA==
+	t=1798130724;
+	b=1PKN06ao9lHD7EPrqSERDwu/pJie0Yp3mflpuv9S5/6ampUbJChrVr/JgWd62vueAfxS
+	 6vlWFDkTvQK1HS95p5InX93qwcAcNy82gJ9weN6kAmshb0jW5INPqrehCMbBNJUM9cXo5
+	 RjAYxPgwmvUEtNGDk7rbPPULW4IxRCBdNOjZJ42x2JIZ67OMT/p8iQ15H+u81nTJXDCaQ
+	 7mBkxhNq4lFKnKMBbA+IyhdEK/cGDT+DFG2DFLTEUmK83FlowZwVv8uojvLl1lhKEDfNB
+	 4MEoMTrFH3oSS2VsBQZBedsjSILT78ls+h+KEU8lp9HRDV43cCr6ZX4a/IOI6NoeKoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127411;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=TbShzEPPrnVTybyIRUsq1rbhy4jts9EOT9/hPPWqemE=;
-	b=vZMKDXqEpJ68csFOdWqNwdeQFY927gW2Z/5BTElMZpqzb2CtxuCmBH3TMIUL5nyhD7iM
-	 IpIryt4DwEkQMTPwp+Le3bYDBOg09mn6rD3l6AVk+9bzbziYfJ6HcPlOvpA0eYlQHSyAS
-	 g2lGvE9/lWAUF0dr5Le3o0eO3cLVqHPm6hQILhYJMwPbKlAMKkFRsgkYUY9FATJ0Zm2M3
-	 5TiAV/jm0aTY+FTuMmDZsIQx9s/97aukQcUF8w8VtwZ9DFhmeEgIl3u0rGJeDUaDAAAXN
-	 lTgeS0I/8qbJjJhPYDzG2A9MqoMhL2TWjBNpc96czpSeCQmFzjxAsS8XriBa69InmzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130724;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=KbgON00epjsdl3cw6eOKt3v2Rs6c6C1EmB1/dEJrPFU=;
+	b=LhuwfBLaeIciC5p9UtelCbDYilrcX1Du5oZY55pmG62Dfn543Uz1TNOcmX86gSJlMvqQ
+	 FlEfRP7ix9bTc2iHvemZpbof8cSzYNtdyhg2OUnNrxtx1P0ddDbx3SVVvBHQbhhInJX9n
+	 Wb/Sw6FivspQ2atl6Y5jI/mHxvB1K+jMnxz/K0VEISViZ9wCMYoq7abnOgLz3C+nFj9NR
+	 qCcKu2cDIt5GkYpISrO8WlQa2ZorOq3w+clJwTR3GLQoThLiN7neO28mSKVW+yH9E3ZUk
+	 tpQoa+cdSNZYxX2d2/2qmSu0aMpggzoVgDpYNxilYNp+mZGsIWejJQoQXdBu0/2YFsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmsm8WVf;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F96606A321
-	for <linux-ppp@vger.kernel.org>; Thu, 24 Dec 2026 15:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F96606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmsm8WVf
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38acbc73b74so2962989eec.0
-        for <linux-ppp@vger.kernel.org>; Thu, 24 Dec 2026 07:50:09 -0800 (PST)
+	dmarc=pass header.from=buaa.edu.cn;
+	spf=pass smtp.mailfrom=buaa.edu.cn;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E120606A31A;
+	Thu, 24 Dec 2026 16:45:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E120606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798127409; x=1798732209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TbShzEPPrnVTybyIRUsq1rbhy4jts9EOT9/hPPWqemE=;
-        b=mmsm8WVfXDhtRoPVemXuORbS9wF3cflGTcbkMKtbCaGmv+WX5I7joUl0BUkUAfhIyC
-         +3lve5b75mMff+qmjTPHc6x63tQcbSGtP83kODXA57Gmz8leV6yqqjvNldloQ8EU63DO
-         eWDWKcHQvyAMZT2NVXKkccGW59pAQP/cec11PmWtiipJNRbo556gPzR1P8gVs0+UZG60
-         X7Z5FcEmCEtOQyEHtAjPKIngi4KyCiPbHQnjJaHhW0J7qwzhhPv0cyw+vzfawb2xoa+j
-         35bum6CM55LqazIlRfmiy9BKpGcD5lSBBE4EFedAfpwvb8U0leHu/8xLV3cLvblouJGF
-         SMRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798127409; x=1798732209;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TbShzEPPrnVTybyIRUsq1rbhy4jts9EOT9/hPPWqemE=;
-        b=iJCMawjyALhM+YnW4UqhTbzg2WoiASUdVYPUKDX9/WLJ4KrNdBLYgl8GvaNq8NlWVv
-         Nb1Rie0IsomW0dK2w/rz7RNGT82xF/clGDRWrYDMkTzB3BlW7yf6z2mQGDGHE0UMr4bt
-         qsX7REKvJ/Fe19DeoVnPuMf+dn8uJOeua4/+8jEwHwaKJrVXBqCrEVcIjJYbJ1Hg6ufR
-         HcGneN7szZ8+W98MOAyxX7PSLefCsUeIZD3rCmg3ANfOpjGN9qFvFKT8szXZzFwN11jS
-         LG4Ij5zV+zd7t8lM6r7OnzXT6pqBF2I596h+1xRkjFArw1nneQ1G2LebL8OpeZk7dF0f
-         uPqA==
-X-Forwarded-Encrypted: i=1; AL+hErH9q31C3bu4BHOThp7LCjEO+dWJYRfc+msVjaJtDSwHo6xUF6opNWECb7obpZJJsVxveo7U2HJPv3Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFm/G8GLH5x8CjoEssN5UJoo1JOkHcBalS4scFAAvsf595+5AwC
-	GNzHXyLOkDvOE/utk75GzEhE2h/gCB9aUP0IUtB6mdFtaEqRjR1yjOkt
-X-Gm-Gg: AZFdTZfLoZlEvaGjLdd2DDtsfjLywOLO9dzgCZxmsLoVOvLdq0qhBxCHswtBOu5CypZ
-	2IK3a3AZ4/Uhchmd2QAk5CA6HqJFxp/NZ6m/mpQeY1ZXHJk3Vhsm90Mu6EiXm+jYKnPBtpi9w9W
-	m0e54WKEu+9ALVjAmQS+CITSdSI3EM2MHFypFHx4P6IK/VyO6pEMFiPKclvD8eAsmjHm7ke/zz/
-	ZEWRPL8hZX9JSD0H4GDeGWSq2ZIj9qxEMdMAD+zvDsILt856vTZfn1/0fzbLoDV75VBZSguuNBg
-	GyJjRRRFijSuwsj8NMJDj1SirfFQA5movEeb9Fe/4PWtsknpQkE7uAnnCEFR+DAqUmg1wZ+K01g
-	bQT07zZP79LDkfJ63SS86byKOtVDuzqiyerJfxlXofuchZqFClu4mn4bFBoSRGiKSocrqR3xJD/
-	FzVMhzoWH+yPSUDd04ysFY15Vc3F0FOAq2mXb76Z+ExTQy3CrTFFUpcT/9gH3D9rYFVYmd3nWDg
-	S52GvvPQ3xNyrqm0xpdynGC785U+dJCJxgBPyhsTqT4RRAwihd0FmJas+wKoa2lMdNXuU/C0sqt
-	M8KlYT56IwxjEm/pE1q8zRW8BUc+fSZozbeJOLidKlG9wqdM1vvBXYMCXnuhLnSw59XutjVyyQt
-	xPuwOE+9uzHxdGGkHgdWi2KIMWuBXGx3oEjPEB9f02okN
-X-Received: by 2002:a05:7300:7b8a:b0:386:9e9c:867 with SMTP id 5a478bee46e88-38b2795e64dmr14823980eec.10.1798127408536;
-        Thu, 24 Dec 2026 07:50:08 -0800 (PST)
-Received: from DESKTOP-TQQQPP3 ([211.226.111.4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm990619eec.14.2026.12.24.07.50.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 07:50:08 -0800 (PST)
-From: GeunSoo Son <soovwv@gmail.com>
+	d=buaa.edu.cn; s=buaa; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=KbgON00epj
+	sdl3cw6eOKt3v2Rs6c6C1EmB1/dEJrPFU=; b=fUwwz0kYn0pop4tCdXwo4MFRIx
+	/glPvn/HHANLxzF56yrjSxsJf7ljC/fAHBW5BL8p5hj45qQkitojVqh2O5AYqpyL
+	N1vv+kxU+TowKbwUDkqoYxKdOJPjyMf4vrusOl6MZPEC0nZms5wUWQgiHKoLwRgG
+	aBLoDh/gfR44pVx3w=
+Received: from avagnes-System-Product-Name.tail61c097.ts.net (unknown [10.134.99.1])
+	by coremail-app2 (Coremail) with SMTP id Nyz+CgDXAOAKTC1raA8cAA--.35661S2;
+	Fri, 25 Dec 2026 00:44:58 +0800 (CST)
+From: Weibin Lin <linwb@buaa.edu.cn>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
+Cc: Qingfang Deng <qingfang.deng@linux.dev>,
 	linux-ppp@vger.kernel.org,
-	Qingfang Deng <qingfang.deng@linux.dev>
-Subject: [PATCH net v2] pptp: make the call id table per network namespace
-Date: Fri, 25 Dec 2026 00:49:36 +0900
-Message-ID: <20261224154936.323616-1-soovwv@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.2
+	netdev@vger.kernel.org,
+	Weibin Lin <linwb@buaa.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH net v2] ppp: validate MRU value in PPPIOCSMRU
+Date: Fri, 25 Dec 2026 00:44:55 +0800
+Message-ID: <20261224164455.186624-1-linwb@buaa.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -101,351 +62,120 @@ List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:Nyz+CgDXAOAKTC1raA8cAA--.35661S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJFyDKr1DKFyfCr4xZr1fJFb_yoWrCrW7pF
+	W0ka4Svr1kJr4Uta9rJa1kWFyFqws7JrW7KFWSy348Z3WY9ryrW34F9FWYvF4qgFWxWw1a
+	vrZxu3sxZFZ0vaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkq1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kE
+	wVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x
+	0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF
+	7I0E14v26r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I
+	8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCF
+	s4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFI
+	xGxcIEc7CjxVA2Y2ka0xkIwI1lc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCj
+	z48v1sIEY20_Aw1UJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
+	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
+	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JV
+	WxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAI
+	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VU1a9aPUUUUU==
+X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/
 
-The PPTP driver keeps one call id table, callid_sock[] with
-callid_bitmap, for all network namespaces, and none of its users checks
-the namespace:
+PPPIOCSMRU in ppp_ioctl() stores the user-supplied signed integer val
+into ppp->mru without any bounds checking.
 
- - pptp_rcv() looks a socket up by call id and source address only, so a
-   GRE packet received in one namespace can reach a PPTP socket of
-   another one.
- - bind() fails with -EBUSY when another namespace uses the call id.
- - connect() fails with -EALREADY when another namespace has a session
-   with the same peer address and call id.
+When ppp->mru is negative (for example, -1), ppp_decompress_frame()
+computes obuff_size = ppp->mru + PPP_HDRLEN (3 bytes), allocates a tiny
+skb via dev_alloc_skb(3), and passes obuff_size as osize to
+ppp->rcomp->decompress(). In z_decompress()
+(drivers/net/ppp/ppp_deflate.c), osize is not checked against
+PPP_HDRLEN: after writing the 4-byte PPP header, state->strm.avail_out
+= osize - PPP_HDRLEN underflows the unsigned int to UINT_MAX
+(0xffffffff), allowing zlib_inflate() to write attacker-controlled
+decompressed data past the end of the skb's skbuff_small_head slab
+object:
 
-The transmit path has used the namespace of the socket since commit
-08252b32311c ("pptp: lookup route with the proper net namespace"), and
-PPPoE, GRE and L2TP already do their lookups per namespace.
+  BUG: KASAN: slab-out-of-bounds in zlib_inflate+0x468d/0x5e60
+  Write of size 1 at addr ffff88800b379480 by task ksoftirqd/0/15
+  Call Trace:
+   zlib_inflate+0x468d/0x5e60
+   z_decompress+0x2f5/0x900
+   ppp_input+0x1bbb/0x2a80
+   ppp_async_process+0x2a/0xe0
+   tasklet_action_common+0x235/0x3b0
 
-A process that has CAP_NET_RAW in its own network namespace and knows
-the call id and peer address of a session in another namespace can pass
-frames to that session and disrupt it, even when there is no network
-path between the two namespaces. Calling bind() and connect() needs no
-capability.
+Similarly, an excessively large val (> U16_MAX) can trigger oversized
+dev_alloc_skb() allocations or signed integer overflow in
+ppp->mru + PPP_HDRLEN + 1, mirroring the issues previously fixed in
+ppp_sync_ioctl() (commit c0a2a1b0d631 ("ppp: limit MRU to 64K")) and
+ppp_async_ioctl() (commit cb88cb53badb ("ppp_async: limit MRU to 64K")).
 
-Keep the bound sockets in an XArray per namespace. The receive path uses
-the namespace of the receiving device; bind(), connect() and release()
-use that of the socket. A socket no longer gets GRE packets that arrive
-in another namespace. The XArray also finds a free call id when bind()
-is given 0, so the array, the bitmap and chan_lock go away.
+Reject non-positive or > U16_MAX values in ppp_ioctl(PPPIOCSMRU) with
+-EINVAL, and guard against osize < PPP_HDRLEN in z_decompress() as
+defense-in-depth.
 
-bind() now allocates XArray nodes and can fail with -ENOMEM.
-add_chan() tests for err < 0 because xa_alloc_cyclic() returned 1 after
-a wrap before commit 4c97a17a252b ("xarray: make xa_alloc_cyclic()
-return 0 on all success cases"). connect() now also sees a session bound
-to call id 65535; the old loop stopped one before it.
+This issue was discovered during research on LLM-based vulnerability
+detection, manually reviewed, and dynamically reproduced with a
+standalone C reproducer in QEMU/KVM with KASAN and lockdep enabled.
+Triggering requires CONFIG_PPP=y, CONFIG_PPP_DEFLATE=y, and access to
+/dev/ppp with CAP_NET_ADMIN in the target network namespace. The tested
+C reproducer is available privately upon maintainer request.
 
-I led this work and used an AI coding assistant as a tool for research,
-code, tests and text. The bug was found with it, by searching the socket
-families for missing namespace checks. Test programs confirmed it on
-mainline, with no kernel change and no error injection.
-
-With this patch the same programs no longer show the problem on a kernel
-with KASAN and lockdep. The kernel selftests have no PPTP test, and I
-did not run the other selftests.
-
-Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Protocol)")
-Signed-off-by: GeunSoo Son <soovwv@gmail.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Weibin Lin <linwb@buaa.edu.cn>
 ---
-v2:
- - XArray per namespace instead of a 64K array, as discussed with
-   Qingfang Deng; this also removes the 520 KiB allocation that the
-   sashiko.dev review of v1 commented on
- - use my real name, as requested by Qingfang Deng
-v1: https://lore.kernel.org/netdev/20261223085511.72263-1-soovwv@gmail.com/
+Changes in v2:
+- Drop patch 2/2 (SIOCGPPPCSTATS) as suggested by Qingfang Deng since it
+  is already addressed by Jiayi Zhang's pending patch:
+  https://lore.kernel.org/netdev/20261217090528.3993062-2-zhangjiayi1014@gmail.com/
+- Resend patch 1/2 (PPPIOCSMRU) standalone rebased on latest net/main.
+- Include the discovery method in the commit message as requested by NIPA.
+- Link to v1: https://lore.kernel.org/netdev/20261223143831.1180197-1-linwb@buaa.edu.cn/
 
-Tested on the base commit with KASAN and lockdep: packets no longer
-cross between two namespaces, and bind() and connect() no longer fail
-because of the other namespace. Filling the automatic call id range, 40
-seconds of bind() and close() under GRE traffic, and bind() failures
-from failslab gave no warning. sparse gives no warning for pptp.c. On
-6.12.122 the patched module passes the namespace and call id tests, and
-a session between accel-ppp and pptp-linux passes traffic.
+Notes for reviewers:
+- Tested in QEMU/KVM (x86_64) with CONFIG_PPP=y, CONFIG_PPP_ASYNC=y,
+  CONFIG_PPP_DEFLATE=y, CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y:
+  * Before patch: deterministic KASAN slab-out-of-bounds write in
+    zlib_inflate (and without panic_on_warn, overwrites skb_shared_info
+    and crashes in net_zcopy_complete with RSI/RBP=0x4141414141414141).
+  * After patch: builds with 0 warnings; PPPIOCSMRU(-1) returns -EINVAL
+    cleanly with no KASAN or lockdep warnings.
 
-With this patch, KCSAN reports one race in pptp.c in a test that binds,
-connects and closes sockets under GRE traffic: the -EALREADY check reads
-the peer call id of another socket without its lock while connect() on
-that socket sets it. The unpatched driver has this race too, so I left
-it out of this fix.
+ drivers/net/ppp/ppp_deflate.c | 3 +++
+ drivers/net/ppp/ppp_generic.c | 4 ++++
+ 2 files changed, 7 insertions(+)
 
-On 6.12.122 (two boots, one with a slightly older version of the patch)
-receiving a packet took 4.25-4.96 us instead of 4.32-4.92 us. bind()
-took up to 0.2 us longer. The -EALREADY check in connect(), with one
-bound socket, took 0.76-1.88 us instead of 0.58-0.76 us.
-
-pptp.c compiles without warnings with clang and for arm64. I did not run
-those builds.
-
-A sender that has a route to the session and can spoof the peer address
-can still pass frames to it; PPTP has no authentication for that.
-
-A reproducer is available and can be sent privately to the maintainers.
-
- drivers/net/ppp/pptp.c | 137 +++++++++++++++++++++++++----------------
- 1 file changed, 85 insertions(+), 52 deletions(-)
-
-diff --git a/drivers/net/ppp/pptp.c b/drivers/net/ppp/pptp.c
-index a797a06..15bb2ae 100644
---- a/drivers/net/ppp/pptp.c
-+++ b/drivers/net/ppp/pptp.c
-@@ -13,7 +13,6 @@
- #include <linux/netdevice.h>
- #include <linux/net.h>
- #include <linux/skbuff.h>
--#include <linux/vmalloc.h>
- #include <linux/init.h>
- #include <linux/ppp_channel.h>
- #include <linux/ppp_defs.h>
-@@ -25,7 +24,7 @@
- #include <linux/ip.h>
- #include <linux/rcupdate.h>
- #include <linux/security.h>
--#include <linux/spinlock.h>
-+#include <linux/xarray.h>
+diff --git a/drivers/net/ppp/ppp_deflate.c b/drivers/net/ppp/ppp_deflate.c
+index d6d5e656b3f4..887613bfc74d 100644
+--- a/drivers/net/ppp/ppp_deflate.c
++++ b/drivers/net/ppp/ppp_deflate.c
+@@ -421,6 +421,9 @@ static int z_decompress(void *arg, unsigned char *ibuf, int isize,
+ 		return DECOMP_ERROR;
+ 	}
  
- #include <net/sock.h>
- #include <net/protocol.h>
-@@ -34,6 +33,8 @@
- #include <net/route.h>
- #include <net/gre.h>
- #include <net/pptp.h>
-+#include <net/net_namespace.h>
-+#include <net/netns/generic.h>
- 
- #include <linux/uaccess.h>
- 
-@@ -41,22 +42,33 @@
- 
- #define MAX_CALLID 65535
- 
--static DECLARE_BITMAP(callid_bitmap, MAX_CALLID + 1);
--static struct pppox_sock __rcu **callid_sock;
-+static unsigned int pptp_net_id __read_mostly;
- 
--static DEFINE_SPINLOCK(chan_lock);
-+struct pptp_net {
-+	/* bound sockets, indexed by local call id */
-+	struct xarray chans;
-+	/* where the search for a free call id starts */
-+	u32 next_call_id;
-+};
- 
- static struct proto pptp_sk_proto __read_mostly;
- static const struct ppp_channel_ops pptp_chan_ops;
- static const struct proto_ops pptp_ops;
- 
--static struct pppox_sock *lookup_chan(u16 call_id, __be32 s_addr)
-+static struct pptp_net *pptp_pernet(struct net *net)
-+{
-+	return net_generic(net, pptp_net_id);
-+}
++	if (osize < PPP_HDRLEN)
++		return DECOMP_ERROR;
 +
-+static struct pppox_sock *lookup_chan(struct net *net, u16 call_id,
-+				      __be32 s_addr)
- {
-+	struct pptp_net *pn = pptp_pernet(net);
- 	struct pppox_sock *sock;
- 	struct pptp_opt *opt;
- 
- 	rcu_read_lock();
--	sock = rcu_dereference(callid_sock[call_id]);
-+	sock = xa_load(&pn->chans, call_id);
- 	if (sock) {
- 		opt = &sock->proto.pptp;
- 		if (opt->dst_addr.sin_addr.s_addr != s_addr)
-@@ -69,64 +81,60 @@ static struct pppox_sock *lookup_chan(u16 call_id, __be32 s_addr)
- 	return sock;
- }
- 
--static int lookup_chan_dst(u16 call_id, __be32 d_addr)
-+static bool lookup_chan_dst(struct net *net, u16 call_id, __be32 d_addr)
- {
-+	struct pptp_net *pn = pptp_pernet(net);
-+	XA_STATE(xas, &pn->chans, 0);
- 	struct pppox_sock *sock;
- 	struct pptp_opt *opt;
--	int i;
-+	bool found = false;
- 
- 	rcu_read_lock();
--	i = 1;
--	for_each_set_bit_from(i, callid_bitmap, MAX_CALLID) {
--		sock = rcu_dereference(callid_sock[i]);
--		if (!sock)
-+	xas_for_each(&xas, sock, MAX_CALLID) {
-+		if (xas_retry(&xas, sock))
- 			continue;
- 		opt = &sock->proto.pptp;
- 		if (opt->dst_addr.call_id == call_id &&
--			  opt->dst_addr.sin_addr.s_addr == d_addr)
-+		    opt->dst_addr.sin_addr.s_addr == d_addr) {
-+			found = true;
+ 	/* Check the sequence number. */
+ 	seq = get_unaligned_be16(ibuf + PPP_HDRLEN);
+ 	if (seq != (state->seqno & 0xffff)) {
+diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+index bf8885314465..75e8bcef5e5b 100644
+--- a/drivers/net/ppp/ppp_generic.c
++++ b/drivers/net/ppp/ppp_generic.c
+@@ -808,6 +808,10 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 	case PPPIOCSMRU:
+ 		if (get_user(val, p))
  			break;
++		if (val <= 0 || val > U16_MAX) {
++			err = -EINVAL;
++			break;
 +		}
- 	}
- 	rcu_read_unlock();
- 
--	return i < MAX_CALLID;
-+	return found;
- }
- 
-+/* Returns 0, -EBUSY when the call id is taken or none is free, or -ENOMEM. */
- static int add_chan(struct pppox_sock *sock,
- 		    struct pptp_addr *sa)
- {
--	static int call_id;
--
--	spin_lock(&chan_lock);
--	if (!sa->call_id)	{
--		call_id = find_next_zero_bit(callid_bitmap, MAX_CALLID, call_id + 1);
--		if (call_id == MAX_CALLID) {
--			call_id = find_next_zero_bit(callid_bitmap, MAX_CALLID, 1);
--			if (call_id == MAX_CALLID)
--				goto out_err;
--		}
--		sa->call_id = call_id;
--	} else if (test_bit(sa->call_id, callid_bitmap)) {
--		goto out_err;
--	}
-+	struct pptp_net *pn = pptp_pernet(sock_net(&sock->sk));
-+	u32 call_id = sa->call_id;
-+	int err;
- 
-+	if (call_id)
-+		err = xa_insert(&pn->chans, call_id, sock, GFP_KERNEL);
-+	else
-+		/* MAX_CALLID itself is only bound on request */
-+		err = xa_alloc_cyclic(&pn->chans, &call_id, sock,
-+				      XA_LIMIT(1, MAX_CALLID - 1),
-+				      &pn->next_call_id, GFP_KERNEL);
-+	if (err < 0)
-+		return err;
-+
-+	sa->call_id = call_id;
- 	sock->proto.pptp.src_addr = *sa;
--	set_bit(sa->call_id, callid_bitmap);
--	rcu_assign_pointer(callid_sock[sa->call_id], sock);
--	spin_unlock(&chan_lock);
- 
- 	return 0;
--
--out_err:
--	spin_unlock(&chan_lock);
--	return -1;
- }
- 
- static void del_chan(struct pppox_sock *sock)
- {
--	spin_lock(&chan_lock);
--	clear_bit(sock->proto.pptp.src_addr.call_id, callid_bitmap);
--	RCU_INIT_POINTER(callid_sock[sock->proto.pptp.src_addr.call_id], NULL);
--	spin_unlock(&chan_lock);
-+	struct pptp_net *pn = pptp_pernet(sock_net(&sock->sk));
-+
-+	/* 0 for a socket that was never bound; no socket is ever stored at 0 */
-+	xa_erase(&pn->chans, sock->proto.pptp.src_addr.call_id);
- }
- 
- static struct rtable *pptp_route_output(const struct pppox_sock *po,
-@@ -368,7 +376,8 @@ static int pptp_rcv(struct sk_buff *skb)
- 		/* if invalid, discard this packet */
- 		goto drop;
- 
--	po = lookup_chan(ntohs(header->call_id), iph->saddr);
-+	po = lookup_chan(dev_net(skb->dev), ntohs(header->call_id),
-+			 iph->saddr);
- 	if (po) {
- 		skb_dst_drop(skb);
- 		nf_reset_ct(skb);
-@@ -402,9 +411,8 @@ static int pptp_bind(struct socket *sock, struct sockaddr_unsized *uservaddr,
- 		goto out;
- 	}
- 
--	if (add_chan(po, &sp->sa_addr.pptp))
--		error = -EBUSY;
--	else
-+	error = add_chan(po, &sp->sa_addr.pptp);
-+	if (!error)
- 		sk->sk_state |= PPPOX_BOUND;
- 
- out:
-@@ -429,7 +437,8 @@ static int pptp_connect(struct socket *sock, struct sockaddr_unsized *uservaddr,
- 	if (sp->sa_protocol != PX_PROTO_PPTP)
- 		return -EINVAL;
- 
--	if (lookup_chan_dst(sp->sa_addr.pptp.call_id, sp->sa_addr.pptp.sin_addr.s_addr))
-+	if (lookup_chan_dst(sock_net(sk), sp->sa_addr.pptp.call_id,
-+			    sp->sa_addr.pptp.sin_addr.s_addr))
- 		return -EALREADY;
- 
- 	lock_sock(sk);
-@@ -644,19 +653,43 @@ static const struct gre_protocol gre_pptp_protocol = {
- 	.handler = pptp_rcv,
- };
- 
-+static __net_init int pptp_init_net(struct net *net)
-+{
-+	struct pptp_net *pn = pptp_pernet(net);
-+
-+	xa_init_flags(&pn->chans, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
-+
-+	return 0;
-+}
-+
-+static __net_exit void pptp_exit_net(struct net *net)
-+{
-+	struct pptp_net *pn = pptp_pernet(net);
-+
-+	/* a failed bind() can leave empty nodes behind */
-+	xa_destroy(&pn->chans);
-+}
-+
-+static struct pernet_operations pptp_net_ops = {
-+	.init = pptp_init_net,
-+	.exit = pptp_exit_net,
-+	.id   = &pptp_net_id,
-+	.size = sizeof(struct pptp_net),
-+};
-+
- static int __init pptp_init_module(void)
- {
- 	int err = 0;
- 	pr_info("PPTP driver version " PPTP_DRIVER_VERSION "\n");
- 
--	callid_sock = vzalloc(array_size(sizeof(void *), (MAX_CALLID + 1)));
--	if (!callid_sock)
--		return -ENOMEM;
-+	err = register_pernet_subsys(&pptp_net_ops);
-+	if (err)
-+		return err;
- 
- 	err = gre_add_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
- 	if (err) {
- 		pr_err("PPTP: can't add gre protocol\n");
--		goto out_mem_free;
-+		goto out_unregister_pernet;
- 	}
- 
- 	err = proto_register(&pptp_sk_proto, 0);
-@@ -677,8 +710,8 @@ out_unregister_sk_proto:
- 	proto_unregister(&pptp_sk_proto);
- out_gre_del_protocol:
- 	gre_del_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
--out_mem_free:
--	vfree(callid_sock);
-+out_unregister_pernet:
-+	unregister_pernet_subsys(&pptp_net_ops);
- 
- 	return err;
- }
-@@ -688,7 +721,7 @@ static void __exit pptp_exit_module(void)
- 	unregister_pppox_proto(PX_PROTO_PPTP);
- 	proto_unregister(&pptp_sk_proto);
- 	gre_del_protocol(&gre_pptp_protocol, GREPROTO_PPTP);
--	vfree(callid_sock);
-+	unregister_pernet_subsys(&pptp_net_ops);
- }
- 
- module_init(pptp_init_module);
+ 		ppp_recv_lock(ppp);
+ 		ppp->mru = val;
+ 		ppp_recv_unlock(ppp);
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+-- 
+2.43.0
+
