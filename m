@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449711;
-	b=icPunOXt4zuCJ9oHb1hoWmJRmWvsjiv+H1eBPv+bl+HyukF5KnXI41yKwHuL5NyfNeD/
-	 Mk9Sce0tHMX8TARww8H6EyHQCool35y2B02TCnk2bTgevAhEXjTPhWfjBrgMKW+BJPvyu
-	 AqkXPKPRh/0wmHxmIaxukRxxIPTa2rEyj0kt0ixEvG2MUAq5PoTMz/8cu+Um1VhdMFSog
-	 ZDiCb+hhb50emP5fEeiWrHqCKd/rKa9b1BZTw3wz6ME6GycoG/oWUaRFl8LLKshzYnOxh
-	 V1ltfpMclA37RVILjP8x01MVM/MwWtJDHP0YCyGsDBnvDGkzozBwiE4pBivIyu8TRqw==
+	t=1798473539;
+	b=SI2mJbG2jqs7L1A0WhWASICe7zsavKC7X7DU6G0xna6OYsf8xOUbIpH+1t4QAFbo51IY
+	 lpUgCk3s41Eme9u51uvo/sdciMiQDpvQ840UfVVcdd1vW0HiRUgUoImjoln4v38UtQbi+
+	 PyIaBFqagIJnGFbBacqvf4CKuJYX9MTGtRcaiCkBaiFW9gWpnwjFVb1ArCf4PkMf0Skie
+	 k+FR8SpdMunCqsj0W39E1e0aFasB0H5knpetX/I6kW88JKUB7YTobo7qf4R42W3UR/mTQ
+	 g6ffbA4CVFa9Jhwx1eTm7mcyTaGXsebBoAU5eUIpZN4CihKwtazQieln8pr4AnYSRTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473539;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=0nd4d7Od9gv6pc6VqsoypG9rTQoDrceoUdg7mqutZD8=;
-	b=sLYxxTpC3+jBeBNRrxWlcOaKyR5jtyA/X06T0kehv+XoDJz6pWXxLQT0KSAL/zJ9AlVF
-	 o+pET21Lfu0FQZaPJ2BooPXRZqRqzCGnGt/AkNnIeDSPv8howgQd0pTxTyii/effQLPEM
-	 3CJRGX0ESLlkTneTJlHbQgryJYALG8WHWTvxH3R+NERPXiSGKCmH5i5bzNt8L/jRAryHL
-	 ZzeKpPR/16QZOEn3CIhOwYHeJEldmGHKSbijY5Nqt3ulkz4ukL7nt6GrybUIrFXra+O9T
-	 7vrc0GPR93a++5OxPfbnK3O3y+QsDQ+Dx+llp8rN2+72U2aOVxDlb34ZdS5HOrkNh2Q==
+	bh=mymGc1Js6cGgRgTSe3yDjilv77JIX2nUQeVbhWCQ8Q8=;
+	b=UBrBhC5ZtrljkHsdbbh6n85AVmRG2SO0J8oUmmSMA3mvaikbpIu5HQD0tjngRabHbwYs
+	 VubppmA+O5vfani42xqxwU8z/fWR22FolfuIJ2IQQlrAe3mptj4Da0fMn/oq0ZdVkoocj
+	 sN85ySWpqaFMf6bUOw+8l6Q3/XXVqM6wqT4B78+hizfUwQDEzt2s/vzV2jfgO/jQnIX8S
+	 1UXuqEv3Q/Ox9lBRomG7oeGb5cTv2xbWTPlkfNXdCnZzizD9r7dbmR566SIONBkKNx01C
+	 VGjxwIU3Z9z2k+u+9N0sg5Fau93RWZGVdcOgqtM/4lZ5JHOe3t8igcxs0taBo/bqfYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SR54xFwf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IC+IskNY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B12B606A682;
-	Mon, 28 Dec 2026 09:21:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8323F606A31F;
+	Mon, 28 Dec 2026 15:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SR54xFwf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E8B1F000D9;
-	Mon, 28 Dec 2026 09:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IC+IskNY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989441F000D9;
+	Mon, 28 Dec 2026 15:58:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798449711;
-	bh=0nd4d7Od9gv6pc6VqsoypG9rTQoDrceoUdg7mqutZD8=;
+	s=k20260515; t=1798473539;
+	bh=mymGc1Js6cGgRgTSe3yDjilv77JIX2nUQeVbhWCQ8Q8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SR54xFwf6nUSEprQguTFj6+DCwpCTff1SQH+dY73OfdUGRZ1cBA/lTVQ3HhhoQjkh
-	 j0/wk5PPb9QcCsn7EPbi7EzkPfx4gKmLd0wBtc7JpIjuRXEryWM7ocCgHNJWoa2riv
-	 UAaz2M4FPEt/PMqU0qS2/l5yRZpVnM5RHE8zGwUx1xbMY3j1g0Wn4tlAPxBUDy8LHc
-	 zsz6eut2pRN84Sqd0I5b6VCHJMSu3Psge67rlc3RWQUUot2zZ75uG1yMTH+hc5WH/B
-	 uTNM1g14YhsSf1bi7dTZjFvP2aIFAvImnytRxYDBrexFKtwlcPgKV+fkrPHmWrQ1cm
-	 1CmlSZpVIJaXA==
-Subject:
- Re: [PATCH net] ppp: do not overwrite the frag_list of multilink fragments
+	b=IC+IskNYd12TLAOR1vMKihp9tXbYbAN9QQIaoyOMNKZdSFug74H/g3vpJ7eQJsKFD
+	 2+20RMfdvb9nn823eHqo4xrGc6hvauBQFhgmiluvloUZ0YSZwmAY7RNhhd3LYg3yh7
+	 EK8Z3ySZG99gCnAWhSOcUDy8QJReExl07yK1HRjhSP6vP2hN3kqmUK8MxfzEA1BhR0
+	 i+hAKo2jEy2xS6ZRzl5iir2wFnkxyTmSVCI+On+JV3CFliodYPSznSS589p1NaYZWF
+	 hOiUkjGwEMqL3q/gMHKLsv2AarEo/c2e2eYxBn991NyibHTVDPFm73fMq+sAMYSqB9
+	 aOCtsUM8p0Jww==
+Subject: Re: [PATCH net v2] pptp: make the call id table per network namespace
 From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
+To: soovwv@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, paulus@ozlabs.org,
- qingfang.deng@linux.dev, linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 09:21:50 +0000
-Message-ID: <179844971018.179043.15342045624587635919@kernel.org>
-In-Reply-To: <20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk>
-References: <20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk>
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-ppp@vger.kernel.org, qingfang.deng@linux.dev
+Date: Mon, 28 Dec 2026 15:58:58 +0000
+Message-ID: <179847353810.179043.13802590138222768973@kernel.org>
+In-Reply-To: <20261224154936.323616-1-soovwv@gmail.com>
+References: <20261224154936.323616-1-soovwv@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,7 +66,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 (1) · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 (3) · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,195 +74,356 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] ppp: unconditional unclone/linearize on B|E, stale, and !B MP
-  frames
-- [Low] ppp: skb_unclone() before skb_linearize() causes double head
-  expansion
+- [Medium] pptp: del_chan() erases XA_ZERO_ENTRY at index 0 in
+  XA_FLAGS_ALLOC1 XArray
+- [Low] lookup_chan_dst() in drivers/net/ppp/pptp.c now scans up to and
+  including call id 65535 and compares the destination of every bound…
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  ppp_mp_reconstruct() in drivers/net/ppp/ppp_generic.c can keep using…
+- [Medium] This problem wasn't introduced by this patch, but
+  pptp_connect() in drivers/net/ppp/pptp.c still registers the PPP…
+- [Medium] This problem wasn't introduced by this patch, but
+  pptp_connect() in drivers/net/ppp/pptp.c looks up the route before it…
+- [Medium] This problem wasn't introduced by this patch, but the
+  duplicate-session check in pptp_connect() in drivers/net/ppp/pptp.c is…
 
 --
 
-ppp: do not overwrite the frag_list of multilink fragments
+pptp: make the call id table per network namespace
 
-ppp_mp_reconstruct() chains later multilink fragments on the frag_list of the
-first one, which loses data if that skb already had a frag_list from IP
-defragmentation. This patch unclones received fragments and linearizes those
-that carry a frag_list in ppp_receive_mp_frame(), before they are queued.
+This patch replaces the global PPTP call id array and bitmap with one XArray
+per network namespace. The receive path looks sockets up in the namespace of
+the receiving device, while bind(), connect() and release() use the namespace
+of the socket.
 
-> diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-> index bf8885314465a..4a2f31c71511c 100644
-> --- a/drivers/net/ppp/ppp_generic.c
-> +++ b/drivers/net/ppp/ppp_generic.c
-> @@ -2703,6 +2703,13 @@ ppp_receive_mp_frame(struct ppp *ppp, struct sk_buff *skb, struct channel *pch)
->  	if (!pskb_may_pull(skb, mphdrlen + 1) || ppp->mrru == 0)
->  		goto err;		/* no good, throw it away */
+> diff --git a/drivers/net/ppp/pptp.c b/drivers/net/ppp/pptp.c
+> index a797a0606f6b4..15bb2ae4b2216 100644
+> --- a/drivers/net/ppp/pptp.c
+> +++ b/drivers/net/ppp/pptp.c
+
+[ ... ]
+
+> @@ -69,64 +81,60 @@ static struct pppox_sock *lookup_chan(u16 call_id, __be32 s_addr)
+>  	return sock;
+>  }
 >  
-> +	/* ppp_mp_reconstruct() chains the following fragments on the frag_list
-> +	 * of the first one: it must be empty and not shared with a clone.
-> +	 */
-> +	if (skb_unclone(skb, GFP_ATOMIC) ||
-> +	    (skb_has_frag_list(skb) && skb_linearize(skb)))
-> +		goto err;
-> +
-
-[Severity: Medium]
-Does this need to run for every multilink fragment, before the sequence
-number and BEbits have been decoded?
-
-ppp_mp_reconstruct() only writes to the frag_list of the first skb, and
-only when the packet has more than one fragment:
-
-	if (head != tail) {
-		struct sk_buff **fragpp = &skb_shinfo(skb)->frag_list;
-		...
-	} else {
-		__skb_unlink(skb, list);
-	}
-
-So there seem to be several cases that now pay for an allocation and a
-copy without needing it:
-
-- Frames with both B and E set always have head == tail, so their
-  frag_list is never overwritten. If the outer packet was defragmented,
-  they used to be passed up without a copy and are now fully linearized.
-
-- Stale or duplicate fragments are linearized and then freed right away
-  by the seq_before(seq, ppp->nextseq) check further down in
-  ppp_receive_mp_frame().
-
-- Cloned fragments without B set and without a frag_list are only linked
-  through p->next, which is not in the shared info, but they are
-  uncloned anyway.
-
-The copy can be up to 64 KB with GFP_ATOMIC, and it runs under
-ppp_recv_lock(), which is shared by all channels in the bundle. If the
-allocation fails, the goto err also drops B+E frames that would have
-been delivered fine before this patch.
-
-Could this be moved after the seq_before() check and limited to the
-fragments that need it, for example by skipping B+E frames and only
-uncloning when B is set? Fragments without B that carry their own
-frag_list would end up nested below the first skb, so do those still
-need to be linearized?
-
-If doing it unconditionally is a deliberate choice to keep the fix
-simple for stable, could the changelog mention the cost?
+> -static int lookup_chan_dst(u16 call_id, __be32 d_addr)
+> +static bool lookup_chan_dst(struct net *net, u16 call_id, __be32 d_addr)
+>  {
+> +	struct pptp_net *pn = pptp_pernet(net);
+> +	XA_STATE(xas, &pn->chans, 0);
+>  	struct pppox_sock *sock;
+>  	struct pptp_opt *opt;
+> -	int i;
+> +	bool found = false;
+>  
+>  	rcu_read_lock();
+> -	i = 1;
+> -	for_each_set_bit_from(i, callid_bitmap, MAX_CALLID) {
+> -		sock = rcu_dereference(callid_sock[i]);
+> -		if (!sock)
+> +	xas_for_each(&xas, sock, MAX_CALLID) {
+> +		if (xas_retry(&xas, sock))
+>  			continue;
+>  		opt = &sock->proto.pptp;
+>  		if (opt->dst_addr.call_id == call_id &&
+> -			  opt->dst_addr.sin_addr.s_addr == d_addr)
+> +		    opt->dst_addr.sin_addr.s_addr == d_addr) {
+> +			found = true;
+>  			break;
+> +		}
 
 [Severity: Low]
-This isn't a correctness problem, but does calling skb_unclone() before
-skb_linearize() reallocate the head twice when a fragment is both cloned
-and carries a frag_list?
+Can lookup_chan_dst() in drivers/net/ppp/pptp.c now match a socket that is
+bound to call id 65535 but was never connected?
 
-skb_unclone() calls pskb_expand_head(skb, 0, 0, GFP_ATOMIC), which
-allocates a new head, copies the old head and shared info, and takes a
-reference on every frag_list member through skb_clone_fraglist().
+Such a socket still has an all-zero dst_addr, because add_chan() only sets
+src_addr. A connect() with peer address 0 and peer call id 0 matches it, and
+pptp_connect() returns -EALREADY although no session exists.
 
-skb_linearize() then ends up in __pskb_pull_tail(), which expands the
-head again if the tailroom can't hold the non-linear data:
+If that is the only unconnected socket bound in the namespace, the old loop
+stopped at 65534 and the same request reached this check in pptp_connect():
 
-	if (eat > 0 || skb_cloned(skb)) {
-		if (pskb_expand_head(skb, 0, eat > 0 ? eat + 128 : 0,
-				     GFP_ATOMIC))
-			return NULL;
+	if (!opt->src_addr.sin_addr.s_addr || !sp->sa_addr.pptp.sin_addr.s_addr) {
+		error = -EINVAL;
+		goto end;
 	}
 
-In that case the first allocation is thrown away and the frag_list
-references just taken are dropped again, all under ppp_recv_lock().
+The same false match already existed for call ids 1 to 65534, and only the
+returned error code differs.
 
-Since __pskb_pull_tail() already handles a cloned skb in the same
-pskb_expand_head() call, could the two checks be swapped?
+Would it make sense to skip sockets without PPPOX_CONNECTED or with a zero
+dst_addr, or to check the supplied address before the lookup?
 
-	if ((skb_has_frag_list(skb) && skb_linearize(skb)) ||
-	    skb_unclone(skb, GFP_ATOMIC))
-		goto err;
+>  	}
+>  	rcu_read_unlock();
+>  
+> -	return i < MAX_CALLID;
+> +	return found;
+>  }
 
-After a successful skb_linearize() of a frag_list skb, skb_unclone()
-has nothing left to do, and fragments without a frag_list behave as
-they do now.
+[ ... ]
 
-[Severity: Critical]
-This is a pre-existing issue, but can ppp_mp_reconstruct() keep using head
-after freeing it when the first skb on ppp->mrq has a sequence number before
-ppp->nextseq?
+> @@ -429,7 +437,8 @@ static int pptp_connect(struct socket *sock, struct sockaddr_unsized *uservaddr,
+>  	if (sp->sa_protocol != PX_PROTO_PPTP)
+>  		return -EINVAL;
+>  
+> -	if (lookup_chan_dst(sp->sa_addr.pptp.call_id, sp->sa_addr.pptp.sin_addr.s_addr))
+> +	if (lookup_chan_dst(sock_net(sk), sp->sa_addr.pptp.call_id,
+> +			    sp->sa_addr.pptp.sin_addr.s_addr))
+>  		return -EALREADY;
 
-head is set to the first queue entry, and the bad seq branch frees that entry
-without updating head:
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but can
+two concurrent connect() calls both get past this check in pptp_connect() in
+drivers/net/ppp/pptp.c?
 
-drivers/net/ppp/ppp_generic.c:ppp_mp_reconstruct() {
+lookup_chan_dst() runs before lock_sock(sk) and holds only rcu_read_lock(),
+while dst_addr is stored later under the connecting socket's own lock. With
+two sockets A and B in one namespace connecting to the same peer address and
+call id:
+
+CPU0, connect() on A
+    lookup_chan_dst() finds no match
+
+CPU1, connect() on B
+    lookup_chan_dst() finds no match
+
+CPU0
+    lock_sock(A);
+    opt->dst_addr = sp->sa_addr.pptp;
+
+CPU1
+    lock_sock(B);
+    opt->dst_addr = sp->sa_addr.pptp;
+
+The check is not repeated after lock_sock(), and the two socket locks are
+different, so both calls can return 0. Both sessions then send GRE packets
+with independent sequence numbers to the same remote call.
+
+The notes below the changelog mention the KCSAN report for the peer call id
+read, but not that the -EALREADY check can be bypassed.
+
+The dst_addr accesses in lookup_chan_dst(), lookup_chan() and pptp_connect()
+are also plain reads and writes, without READ_ONCE() or WRITE_ONCE().
+
+Could a per-namespace lock cover both the check and the dst_addr store?
+
+>  
+>  	lock_sock(sk);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is the route lookup further
+down in pptp_connect() in drivers/net/ppp/pptp.c done with a zero
+destination?
+
+pptp_route_output() takes the destination from the socket:
+
+	po->proto.pptp.dst_addr.sin_addr.s_addr,
+
+pptp_connect() only fills that field in after the lookup:
+
+	rt = pptp_route_output(po, &fl4);
 	...
-	head = __skb_peek(list);
-	tail = NULL;
-	skb_queue_walk_safe(list, p, tmp) {
-	again:
-		if (seq_before(PPP_MP_CB(p)->sequence, seq)) {
-			...
-			__skb_unlink(p, list);
-			kfree_skb(p);
-			continue;
-		}
+	po->chan.mtu = dst_mtu(&rt->dst);
 	...
-}
+	error = ppp_register_channel(&po->chan);
+	...
+	opt->dst_addr = sp->sa_addr.pptp;
 
-If the next fragment has the expected sequence number and has E set but not B,
-head is not reassigned and this check reads the freed skb:
+A second connect() on a connected socket returns -EBUSY before the lookup, so
+daddr is 0 each time this path runs. ip_route_output_key_hash_rcu() then
+picks the loopback device and a local route without a fib_lookup():
 
-		if (lost == 0 && (PPP_MP_CB(p)->BEbits & E) &&
-		    (PPP_MP_CB(head)->BEbits & B)) {
+	if (!fl4->daddr) {
+		fl4->daddr = fl4->saddr;
+		...
+		dev_out = net->loopback_dev;
 
-The comment in the bad seq branch says this can't happen, but it looks
-reachable with duplicate sequence numbers. ppp_receive_mp_frame() only drops
-fragments before ppp->nextseq, and ppp_mp_insert() queues a fragment with an
-equal sequence number after the existing one.
+As a result, the -EHOSTUNREACH check does not test whether the peer is
+reachable, sk_setup_caps() caches the loopback route, and po->chan.mtu comes
+from the loopback route instead of the path to the peer.
 
-For example, with two channels in the bundle:
+The multilink code in ppp_generic.c uses pch->chan->mtu to cap the fragment
+size, so fragments can exceed the real path MTU.
 
-channel A: seq 0 (B+E)     packet completes, nextseq = 1
-channel B: seq 2 (E)       queued, seq 1 is missing
-channel B: seq 2 (B)       duplicate, queued after the first seq 2
-channel B: seq 3 (E)       queued
-channel A: seq 1 (B)       queue is now 1(B) 2(E) 2(B) 3(E)
+pptp_xmit() does its own lookup per packet once dst_addr is set, so the data
+path itself is not misrouted.
 
-The first ppp_mp_reconstruct() call returns 1(B) + 2(E) and sets nextseq to 3.
+Should the peer address be passed to the route lookup in pptp_connect()?
 
-The while loop in ppp_receive_mp_frame() then calls it again with head
-pointing at the duplicate 2(B). That skb is freed as a bad seq, and 3(E) then
-reaches the BEbits check above with head still pointing to the freed skb.
+[Severity: Medium]
+This is also a pre-existing issue that this patch did not introduce, but
+should pptp_connect() in drivers/net/ppp/pptp.c register the PPP channel in
+the namespace of the socket as well?
 
-If the stale B bit is still visible, tail is set to 3(E) and the discard loop
-runs because the sequence in head differs from nextseq:
+It still calls:
 
-			skb_queue_walk_safe(list, p, tmp) {
-				if (p == head)
-					break;
-				...
-				__skb_unlink(p, list);
-				kfree_skb(p);
-			}
+	error = ppp_register_channel(&po->chan);
 
-Since head is no longer on the list, doesn't this free every queued skb,
-including tail?
+and ppp_register_channel() in drivers/net/ppp/ppp_generic.c uses the
+namespace of the calling task:
 
-After that, these run on the freed head:
+	return ppp_register_net_channel(current->nsproxy->net_ns, chan);
 
-			p = skb_queue_next(list, head);
-			__skb_unlink(skb, list);
+With this patch, the call id table and the transmit route use sock_net(sk),
+and the receive lookup uses the namespace of the receiving device.
 
-The earlier __skb_unlink() set its next and prev to NULL, so would the
-next->prev = prev assignment write through a NULL pointer, or through
-whatever is there if the memory was reused?
+If a PPTP socket is created and bound in namespace A, and connect() is called
+by a task that has since moved to namespace B, the channel is placed in B.
+PPP frames then flow between a PPP unit in B and the IP stack of A.
 
-Since the sequence numbers and B/E bits come from the received multilink
-header, a peer with two links in the bundle appears able to trigger this.
+The CAP_NET_ADMIN check in ppp_unattached_ioctl() is made only against B, and
+ppp_open() checks the capability only in the opener's own user namespace. For
+an unprivileged task that uses a new user namespace, this still depends on
+the permissions of the /dev/ppp node.
 
-Could head be advanced when the freed skb is head, or could ppp_mp_insert()
-drop duplicate sequence numbers?
+PPPoE and L2TP both pass an explicit namespace:
 
->  	/* Decode sequence number and begin/end bits */
->  	if (ppp->flags & SC_MP_SHORTSEQ) {
->  		seq = ((skb->data[2] & 0x0f) << 8) | skb->data[3];
+drivers/net/ppp/pppoe.c:
+	error = ppp_register_net_channel(dev_net(dev), &po->chan);
+
+net/l2tp/l2tp_ppp.c:
+	error = ppp_register_net_channel(sock_net(sk), &po->chan);
+
+Would ppp_register_net_channel(sock_net(sk), &po->chan) be the right call
+here?
+
+[ ... ]
+
+> @@ -69,64 +81,60 @@ static struct pppox_sock *lookup_chan(u16 call_id, __be32 s_addr)
+>  	return sock;
+>  }
+>  
+> -static int lookup_chan_dst(u16 call_id, __be32 d_addr)
+> +static bool lookup_chan_dst(struct net *net, u16 call_id, __be32 d_addr)
+>  {
+> +	struct pptp_net *pn = pptp_pernet(net);
+> +	XA_STATE(xas, &pn->chans, 0);
+>  	struct pppox_sock *sock;
+>  	struct pptp_opt *opt;
+> -	int i;
+> +	bool found = false;
+>  
+>  	rcu_read_lock();
+> -	i = 1;
+> -	for_each_set_bit_from(i, callid_bitmap, MAX_CALLID) {
+> -		sock = rcu_dereference(callid_sock[i]);
+> -		if (!sock)
+> +	xas_for_each(&xas, sock, MAX_CALLID) {
+> +		if (xas_retry(&xas, sock))
+>  			continue;
+>  		opt = &sock->proto.pptp;
+>  		if (opt->dst_addr.call_id == call_id &&
+> -			  opt->dst_addr.sin_addr.s_addr == d_addr)
+> +		    opt->dst_addr.sin_addr.s_addr == d_addr) {
+> +			found = true;
+>  			break;
+> +		}
+>  	}
+>  	rcu_read_unlock();
+>  
+> -	return i < MAX_CALLID;
+> +	return found;
+>  }
+>  
+> +/* Returns 0, -EBUSY when the call id is taken or none is free, or -ENOMEM. */
+>  static int add_chan(struct pppox_sock *sock,
+>  		    struct pptp_addr *sa)
+>  {
+> -	static int call_id;
+> -
+> -	spin_lock(&chan_lock);
+> -	if (!sa->call_id)	{
+> -		call_id = find_next_zero_bit(callid_bitmap, MAX_CALLID, call_id + 1);
+> -		if (call_id == MAX_CALLID) {
+> -			call_id = find_next_zero_bit(callid_bitmap, MAX_CALLID, 1);
+> -			if (call_id == MAX_CALLID)
+> -				goto out_err;
+> -		}
+> -		sa->call_id = call_id;
+> -	} else if (test_bit(sa->call_id, callid_bitmap)) {
+> -		goto out_err;
+> -	}
+> +	struct pptp_net *pn = pptp_pernet(sock_net(&sock->sk));
+> +	u32 call_id = sa->call_id;
+> +	int err;
+>  
+> +	if (call_id)
+> +		err = xa_insert(&pn->chans, call_id, sock, GFP_KERNEL);
+> +	else
+> +		/* MAX_CALLID itself is only bound on request */
+> +		err = xa_alloc_cyclic(&pn->chans, &call_id, sock,
+> +				      XA_LIMIT(1, MAX_CALLID - 1),
+> +				      &pn->next_call_id, GFP_KERNEL);
+> +	if (err < 0)
+> +		return err;
+> +
+> +	sa->call_id = call_id;
+>  	sock->proto.pptp.src_addr = *sa;
+> -	set_bit(sa->call_id, callid_bitmap);
+> -	rcu_assign_pointer(callid_sock[sa->call_id], sock);
+> -	spin_unlock(&chan_lock);
+>  
+>  	return 0;
+> -
+> -out_err:
+> -	spin_unlock(&chan_lock);
+> -	return -1;
+>  }
+>  
+>  static void del_chan(struct pppox_sock *sock)
+>  {
+> -	spin_lock(&chan_lock);
+> -	clear_bit(sock->proto.pptp.src_addr.call_id, callid_bitmap);
+> -	RCU_INIT_POINTER(callid_sock[sock->proto.pptp.src_addr.call_id], NULL);
+> -	spin_unlock(&chan_lock);
+> +	struct pptp_net *pn = pptp_pernet(sock_net(&sock->sk));
+> +
+> +	/* 0 for a socket that was never bound; no socket is ever stored at 0 */
+> +	xa_erase(&pn->chans, sock->proto.pptp.src_addr.call_id);
+>  }
+>  
+>  static struct rtable *pptp_route_output(const struct pppox_sock *po,
+
+[Severity: Medium]
+Can this xa_erase() in del_chan() in drivers/net/ppp/pptp.c remove the
+XArray's own reserved entry at index 0?
+
+The comment is right that no socket is ever stored at 0, but the array is
+initialized with XA_FLAGS_ALLOC1. When the first call id is bound,
+xas_create() expands the empty tree with XA_ZERO_ENTRY in slot 0 and
+xas_expand() clears XA_FREE_MARK for that slot, so index 0 is not empty
+while any socket is bound in the namespace.
+
+If an unbound PPTP socket is then closed, src_addr.call_id is 0 and
+del_chan() calls xa_erase(&pn->chans, 0). In xas_store(), xas_load()
+returns XA_ZERO_ENTRY rather than NULL, so there is no early return:
+xas_init_marks() sets XA_FREE_MARK on slot 0 and the reserved entry is
+overwritten with NULL.
+
+Once the remaining bound sockets are closed, node->count drops to 0
+instead of stopping at 1 with the reserved entry left. xas_delete_node()
+then frees the root node without going through xas_shrink(), and
+XA_FREE_MARK stays set in xa->xa_flags on an empty array. The next
+xas_expand() sees that mark and skips clearing it for slot 0, so the
+slot is marked free even though it holds XA_ZERO_ENTRY again.
+
+The visible effect looks small. add_chan() never asks for index 0, and
+xa_load() and xas_retry() both hide the zero entry, so this does not
+crash, leak memory or hand out call id 0. It does leave the free marks
+inconsistent, so a search for a free call id can descend into the first
+leaf when ids 1 to 63 are all in use. Closing an unbound socket also
+modifies the shared tree when it has nothing to remove.
+
+Would it be better to skip the erase for a socket that was never bound?
+For example:
+
+	if (sock->proto.pptp.src_addr.call_id)
+		xa_erase(&pn->chans, sock->proto.pptp.src_addr.call_id);
+
+The comment above it could then say that index 0 is reserved by
+XA_FLAGS_ALLOC1.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224-ppp-mp-v1-1-87254b45932a%40jamessawyer.co.uk
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224154936.323616-1-soovwv%40gmail.com
