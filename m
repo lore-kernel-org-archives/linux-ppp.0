@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130724;
-	b=1PKN06ao9lHD7EPrqSERDwu/pJie0Yp3mflpuv9S5/6ampUbJChrVr/JgWd62vueAfxS
-	 6vlWFDkTvQK1HS95p5InX93qwcAcNy82gJ9weN6kAmshb0jW5INPqrehCMbBNJUM9cXo5
-	 RjAYxPgwmvUEtNGDk7rbPPULW4IxRCBdNOjZJ42x2JIZ67OMT/p8iQ15H+u81nTJXDCaQ
-	 7mBkxhNq4lFKnKMBbA+IyhdEK/cGDT+DFG2DFLTEUmK83FlowZwVv8uojvLl1lhKEDfNB
-	 4MEoMTrFH3oSS2VsBQZBedsjSILT78ls+h+KEU8lp9HRDV43cCr6ZX4a/IOI6NoeKoQ==
+	t=1798449711;
+	b=icPunOXt4zuCJ9oHb1hoWmJRmWvsjiv+H1eBPv+bl+HyukF5KnXI41yKwHuL5NyfNeD/
+	 Mk9Sce0tHMX8TARww8H6EyHQCool35y2B02TCnk2bTgevAhEXjTPhWfjBrgMKW+BJPvyu
+	 AqkXPKPRh/0wmHxmIaxukRxxIPTa2rEyj0kt0ixEvG2MUAq5PoTMz/8cu+Um1VhdMFSog
+	 ZDiCb+hhb50emP5fEeiWrHqCKd/rKa9b1BZTw3wz6ME6GycoG/oWUaRFl8LLKshzYnOxh
+	 V1ltfpMclA37RVILjP8x01MVM/MwWtJDHP0YCyGsDBnvDGkzozBwiE4pBivIyu8TRqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130724;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KbgON00epjsdl3cw6eOKt3v2Rs6c6C1EmB1/dEJrPFU=;
-	b=LhuwfBLaeIciC5p9UtelCbDYilrcX1Du5oZY55pmG62Dfn543Uz1TNOcmX86gSJlMvqQ
-	 FlEfRP7ix9bTc2iHvemZpbof8cSzYNtdyhg2OUnNrxtx1P0ddDbx3SVVvBHQbhhInJX9n
-	 Wb/Sw6FivspQ2atl6Y5jI/mHxvB1K+jMnxz/K0VEISViZ9wCMYoq7abnOgLz3C+nFj9NR
-	 qCcKu2cDIt5GkYpISrO8WlQa2ZorOq3w+clJwTR3GLQoThLiN7neO28mSKVW+yH9E3ZUk
-	 tpQoa+cdSNZYxX2d2/2qmSu0aMpggzoVgDpYNxilYNp+mZGsIWejJQoQXdBu0/2YFsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449711;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=0nd4d7Od9gv6pc6VqsoypG9rTQoDrceoUdg7mqutZD8=;
+	b=sLYxxTpC3+jBeBNRrxWlcOaKyR5jtyA/X06T0kehv+XoDJz6pWXxLQT0KSAL/zJ9AlVF
+	 o+pET21Lfu0FQZaPJ2BooPXRZqRqzCGnGt/AkNnIeDSPv8howgQd0pTxTyii/effQLPEM
+	 3CJRGX0ESLlkTneTJlHbQgryJYALG8WHWTvxH3R+NERPXiSGKCmH5i5bzNt8L/jRAryHL
+	 ZzeKpPR/16QZOEn3CIhOwYHeJEldmGHKSbijY5Nqt3ulkz4ukL7nt6GrybUIrFXra+O9T
+	 7vrc0GPR93a++5OxPfbnK3O3y+QsDQ+Dx+llp8rN2+72U2aOVxDlb34ZdS5HOrkNh2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=buaa.edu.cn;
-	spf=pass smtp.mailfrom=buaa.edu.cn;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3E120606A31A;
-	Thu, 24 Dec 2026 16:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E120606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=buaa.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=buaa.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=buaa.edu.cn; s=buaa; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=KbgON00epj
-	sdl3cw6eOKt3v2Rs6c6C1EmB1/dEJrPFU=; b=fUwwz0kYn0pop4tCdXwo4MFRIx
-	/glPvn/HHANLxzF56yrjSxsJf7ljC/fAHBW5BL8p5hj45qQkitojVqh2O5AYqpyL
-	N1vv+kxU+TowKbwUDkqoYxKdOJPjyMf4vrusOl6MZPEC0nZms5wUWQgiHKoLwRgG
-	aBLoDh/gfR44pVx3w=
-Received: from avagnes-System-Product-Name.tail61c097.ts.net (unknown [10.134.99.1])
-	by coremail-app2 (Coremail) with SMTP id Nyz+CgDXAOAKTC1raA8cAA--.35661S2;
-	Fri, 25 Dec 2026 00:44:58 +0800 (CST)
-From: Weibin Lin <linwb@buaa.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Qingfang Deng <qingfang.deng@linux.dev>,
-	linux-ppp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Weibin Lin <linwb@buaa.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] ppp: validate MRU value in PPPIOCSMRU
-Date: Fri, 25 Dec 2026 00:44:55 +0800
-Message-ID: <20261224164455.186624-1-linwb@buaa.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SR54xFwf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B12B606A682;
+	Mon, 28 Dec 2026 09:21:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SR54xFwf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E8B1F000D9;
+	Mon, 28 Dec 2026 09:21:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798449711;
+	bh=0nd4d7Od9gv6pc6VqsoypG9rTQoDrceoUdg7mqutZD8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SR54xFwf6nUSEprQguTFj6+DCwpCTff1SQH+dY73OfdUGRZ1cBA/lTVQ3HhhoQjkh
+	 j0/wk5PPb9QcCsn7EPbi7EzkPfx4gKmLd0wBtc7JpIjuRXEryWM7ocCgHNJWoa2riv
+	 UAaz2M4FPEt/PMqU0qS2/l5yRZpVnM5RHE8zGwUx1xbMY3j1g0Wn4tlAPxBUDy8LHc
+	 zsz6eut2pRN84Sqd0I5b6VCHJMSu3Psge67rlc3RWQUUot2zZ75uG1yMTH+hc5WH/B
+	 uTNM1g14YhsSf1bi7dTZjFvP2aIFAvImnytRxYDBrexFKtwlcPgKV+fkrPHmWrQ1cm
+	 1CmlSZpVIJaXA==
+Subject:
+ Re: [PATCH net] ppp: do not overwrite the frag_list of multilink fragments
+From: netdev-bot+sashiko@kernel.org
+To: james@jamessawyer.co.uk
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, paulus@ozlabs.org,
+ qingfang.deng@linux.dev, linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 09:21:50 +0000
+Message-ID: <179844971018.179043.15342045624587635919@kernel.org>
+In-Reply-To: <20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk>
+References: <20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -61,121 +64,207 @@ List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Nyz+CgDXAOAKTC1raA8cAA--.35661S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJFyDKr1DKFyfCr4xZr1fJFb_yoWrCrW7pF
-	W0ka4Svr1kJr4Uta9rJa1kWFyFqws7JrW7KFWSy348Z3WY9ryrW34F9FWYvF4qgFWxWw1a
-	vrZxu3sxZFZ0vaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkq1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kE
-	wVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcVCY1x
-	0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF
-	7I0E14v26r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I
-	8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCF
-	s4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFI
-	xGxcIEc7CjxVA2Y2ka0xkIwI1lc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCj
-	z48v1sIEY20_Aw1UJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
-	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
-	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JV
-	WxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VU1a9aPUUUUU==
-X-CM-SenderInfo: l2esjiatqriqpexdthxhgxhubq/
 
-PPPIOCSMRU in ppp_ioctl() stores the user-supplied signed integer val
-into ppp->mru without any bounds checking.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-When ppp->mru is negative (for example, -1), ppp_decompress_frame()
-computes obuff_size = ppp->mru + PPP_HDRLEN (3 bytes), allocates a tiny
-skb via dev_alloc_skb(3), and passes obuff_size as osize to
-ppp->rcomp->decompress(). In z_decompress()
-(drivers/net/ppp/ppp_deflate.c), osize is not checked against
-PPP_HDRLEN: after writing the 4-byte PPP header, state->strm.avail_out
-= osize - PPP_HDRLEN underflows the unsigned int to UINT_MAX
-(0xffffffff), allowing zlib_inflate() to write attacker-controlled
-decompressed data past the end of the skb's skbuff_small_head slab
-object:
+Critical: 0 (1) · High: 0 · Medium: 1 · Low: 1
 
-  BUG: KASAN: slab-out-of-bounds in zlib_inflate+0x468d/0x5e60
-  Write of size 1 at addr ffff88800b379480 by task ksoftirqd/0/15
-  Call Trace:
-   zlib_inflate+0x468d/0x5e60
-   z_decompress+0x2f5/0x900
-   ppp_input+0x1bbb/0x2a80
-   ppp_async_process+0x2a/0xe0
-   tasklet_action_common+0x235/0x3b0
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Similarly, an excessively large val (> U16_MAX) can trigger oversized
-dev_alloc_skb() allocations or signed integer overflow in
-ppp->mru + PPP_HDRLEN + 1, mirroring the issues previously fixed in
-ppp_sync_ioctl() (commit c0a2a1b0d631 ("ppp: limit MRU to 64K")) and
-ppp_async_ioctl() (commit cb88cb53badb ("ppp_async: limit MRU to 64K")).
+- [Medium] ppp: unconditional unclone/linearize on B|E, stale, and !B MP
+  frames
+- [Low] ppp: skb_unclone() before skb_linearize() causes double head
+  expansion
 
-Reject non-positive or > U16_MAX values in ppp_ioctl(PPPIOCSMRU) with
--EINVAL, and guard against osize < PPP_HDRLEN in z_decompress() as
-defense-in-depth.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  ppp_mp_reconstruct() in drivers/net/ppp/ppp_generic.c can keep using…
 
-This issue was discovered during research on LLM-based vulnerability
-detection, manually reviewed, and dynamically reproduced with a
-standalone C reproducer in QEMU/KVM with KASAN and lockdep enabled.
-Triggering requires CONFIG_PPP=y, CONFIG_PPP_DEFLATE=y, and access to
-/dev/ppp with CAP_NET_ADMIN in the target network namespace. The tested
-C reproducer is available privately upon maintainer request.
+--
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Weibin Lin <linwb@buaa.edu.cn>
----
-Changes in v2:
-- Drop patch 2/2 (SIOCGPPPCSTATS) as suggested by Qingfang Deng since it
-  is already addressed by Jiayi Zhang's pending patch:
-  https://lore.kernel.org/netdev/20261217090528.3993062-2-zhangjiayi1014@gmail.com/
-- Resend patch 1/2 (PPPIOCSMRU) standalone rebased on latest net/main.
-- Include the discovery method in the commit message as requested by NIPA.
-- Link to v1: https://lore.kernel.org/netdev/20261223143831.1180197-1-linwb@buaa.edu.cn/
+ppp: do not overwrite the frag_list of multilink fragments
 
-Notes for reviewers:
-- Tested in QEMU/KVM (x86_64) with CONFIG_PPP=y, CONFIG_PPP_ASYNC=y,
-  CONFIG_PPP_DEFLATE=y, CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y:
-  * Before patch: deterministic KASAN slab-out-of-bounds write in
-    zlib_inflate (and without panic_on_warn, overwrites skb_shared_info
-    and crashes in net_zcopy_complete with RSI/RBP=0x4141414141414141).
-  * After patch: builds with 0 warnings; PPPIOCSMRU(-1) returns -EINVAL
-    cleanly with no KASAN or lockdep warnings.
+ppp_mp_reconstruct() chains later multilink fragments on the frag_list of the
+first one, which loses data if that skb already had a frag_list from IP
+defragmentation. This patch unclones received fragments and linearizes those
+that carry a frag_list in ppp_receive_mp_frame(), before they are queued.
 
- drivers/net/ppp/ppp_deflate.c | 3 +++
- drivers/net/ppp/ppp_generic.c | 4 ++++
- 2 files changed, 7 insertions(+)
+> diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
+> index bf8885314465a..4a2f31c71511c 100644
+> --- a/drivers/net/ppp/ppp_generic.c
+> +++ b/drivers/net/ppp/ppp_generic.c
+> @@ -2703,6 +2703,13 @@ ppp_receive_mp_frame(struct ppp *ppp, struct sk_buff *skb, struct channel *pch)
+>  	if (!pskb_may_pull(skb, mphdrlen + 1) || ppp->mrru == 0)
+>  		goto err;		/* no good, throw it away */
+>  
+> +	/* ppp_mp_reconstruct() chains the following fragments on the frag_list
+> +	 * of the first one: it must be empty and not shared with a clone.
+> +	 */
+> +	if (skb_unclone(skb, GFP_ATOMIC) ||
+> +	    (skb_has_frag_list(skb) && skb_linearize(skb)))
+> +		goto err;
+> +
 
-diff --git a/drivers/net/ppp/ppp_deflate.c b/drivers/net/ppp/ppp_deflate.c
-index d6d5e656b3f4..887613bfc74d 100644
---- a/drivers/net/ppp/ppp_deflate.c
-+++ b/drivers/net/ppp/ppp_deflate.c
-@@ -421,6 +421,9 @@ static int z_decompress(void *arg, unsigned char *ibuf, int isize,
- 		return DECOMP_ERROR;
- 	}
- 
-+	if (osize < PPP_HDRLEN)
-+		return DECOMP_ERROR;
-+
- 	/* Check the sequence number. */
- 	seq = get_unaligned_be16(ibuf + PPP_HDRLEN);
- 	if (seq != (state->seqno & 0xffff)) {
-diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index bf8885314465..75e8bcef5e5b 100644
---- a/drivers/net/ppp/ppp_generic.c
-+++ b/drivers/net/ppp/ppp_generic.c
-@@ -808,6 +808,10 @@ static long ppp_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 	case PPPIOCSMRU:
- 		if (get_user(val, p))
- 			break;
-+		if (val <= 0 || val > U16_MAX) {
-+			err = -EINVAL;
-+			break;
-+		}
- 		ppp_recv_lock(ppp);
- 		ppp->mru = val;
- 		ppp_recv_unlock(ppp);
+[Severity: Medium]
+Does this need to run for every multilink fragment, before the sequence
+number and BEbits have been decoded?
 
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+ppp_mp_reconstruct() only writes to the frag_list of the first skb, and
+only when the packet has more than one fragment:
+
+	if (head != tail) {
+		struct sk_buff **fragpp = &skb_shinfo(skb)->frag_list;
+		...
+	} else {
+		__skb_unlink(skb, list);
+	}
+
+So there seem to be several cases that now pay for an allocation and a
+copy without needing it:
+
+- Frames with both B and E set always have head == tail, so their
+  frag_list is never overwritten. If the outer packet was defragmented,
+  they used to be passed up without a copy and are now fully linearized.
+
+- Stale or duplicate fragments are linearized and then freed right away
+  by the seq_before(seq, ppp->nextseq) check further down in
+  ppp_receive_mp_frame().
+
+- Cloned fragments without B set and without a frag_list are only linked
+  through p->next, which is not in the shared info, but they are
+  uncloned anyway.
+
+The copy can be up to 64 KB with GFP_ATOMIC, and it runs under
+ppp_recv_lock(), which is shared by all channels in the bundle. If the
+allocation fails, the goto err also drops B+E frames that would have
+been delivered fine before this patch.
+
+Could this be moved after the seq_before() check and limited to the
+fragments that need it, for example by skipping B+E frames and only
+uncloning when B is set? Fragments without B that carry their own
+frag_list would end up nested below the first skb, so do those still
+need to be linearized?
+
+If doing it unconditionally is a deliberate choice to keep the fix
+simple for stable, could the changelog mention the cost?
+
+[Severity: Low]
+This isn't a correctness problem, but does calling skb_unclone() before
+skb_linearize() reallocate the head twice when a fragment is both cloned
+and carries a frag_list?
+
+skb_unclone() calls pskb_expand_head(skb, 0, 0, GFP_ATOMIC), which
+allocates a new head, copies the old head and shared info, and takes a
+reference on every frag_list member through skb_clone_fraglist().
+
+skb_linearize() then ends up in __pskb_pull_tail(), which expands the
+head again if the tailroom can't hold the non-linear data:
+
+	if (eat > 0 || skb_cloned(skb)) {
+		if (pskb_expand_head(skb, 0, eat > 0 ? eat + 128 : 0,
+				     GFP_ATOMIC))
+			return NULL;
+	}
+
+In that case the first allocation is thrown away and the frag_list
+references just taken are dropped again, all under ppp_recv_lock().
+
+Since __pskb_pull_tail() already handles a cloned skb in the same
+pskb_expand_head() call, could the two checks be swapped?
+
+	if ((skb_has_frag_list(skb) && skb_linearize(skb)) ||
+	    skb_unclone(skb, GFP_ATOMIC))
+		goto err;
+
+After a successful skb_linearize() of a frag_list skb, skb_unclone()
+has nothing left to do, and fragments without a frag_list behave as
+they do now.
+
+[Severity: Critical]
+This is a pre-existing issue, but can ppp_mp_reconstruct() keep using head
+after freeing it when the first skb on ppp->mrq has a sequence number before
+ppp->nextseq?
+
+head is set to the first queue entry, and the bad seq branch frees that entry
+without updating head:
+
+drivers/net/ppp/ppp_generic.c:ppp_mp_reconstruct() {
+	...
+	head = __skb_peek(list);
+	tail = NULL;
+	skb_queue_walk_safe(list, p, tmp) {
+	again:
+		if (seq_before(PPP_MP_CB(p)->sequence, seq)) {
+			...
+			__skb_unlink(p, list);
+			kfree_skb(p);
+			continue;
+		}
+	...
+}
+
+If the next fragment has the expected sequence number and has E set but not B,
+head is not reassigned and this check reads the freed skb:
+
+		if (lost == 0 && (PPP_MP_CB(p)->BEbits & E) &&
+		    (PPP_MP_CB(head)->BEbits & B)) {
+
+The comment in the bad seq branch says this can't happen, but it looks
+reachable with duplicate sequence numbers. ppp_receive_mp_frame() only drops
+fragments before ppp->nextseq, and ppp_mp_insert() queues a fragment with an
+equal sequence number after the existing one.
+
+For example, with two channels in the bundle:
+
+channel A: seq 0 (B+E)     packet completes, nextseq = 1
+channel B: seq 2 (E)       queued, seq 1 is missing
+channel B: seq 2 (B)       duplicate, queued after the first seq 2
+channel B: seq 3 (E)       queued
+channel A: seq 1 (B)       queue is now 1(B) 2(E) 2(B) 3(E)
+
+The first ppp_mp_reconstruct() call returns 1(B) + 2(E) and sets nextseq to 3.
+
+The while loop in ppp_receive_mp_frame() then calls it again with head
+pointing at the duplicate 2(B). That skb is freed as a bad seq, and 3(E) then
+reaches the BEbits check above with head still pointing to the freed skb.
+
+If the stale B bit is still visible, tail is set to 3(E) and the discard loop
+runs because the sequence in head differs from nextseq:
+
+			skb_queue_walk_safe(list, p, tmp) {
+				if (p == head)
+					break;
+				...
+				__skb_unlink(p, list);
+				kfree_skb(p);
+			}
+
+Since head is no longer on the list, doesn't this free every queued skb,
+including tail?
+
+After that, these run on the freed head:
+
+			p = skb_queue_next(list, head);
+			__skb_unlink(skb, list);
+
+The earlier __skb_unlink() set its next and prev to NULL, so would the
+next->prev = prev assignment write through a NULL pointer, or through
+whatever is there if the memory was reused?
+
+Since the sequence numbers and B/E bits come from the received multilink
+header, a peer with two links in the bundle appears able to trigger this.
+
+Could head be advanced when the freed skb is head, or could ppp_mp_insert()
+drop duplicate sequence numbers?
+
+>  	/* Decode sequence number and begin/end bits */
+>  	if (ppp->flags & SC_MP_SHORTSEQ) {
+>  		seq = ((skb->data[2] & 0x0f) << 8) | skb->data[3];
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224-ppp-mp-v1-1-87254b45932a%40jamessawyer.co.uk
