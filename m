@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798555388;
-	b=D8Je2cJw9i4D/mt2GqjMVLFJgf0GXhfmpP4ccXCuGG0cM4NUaLJPyGN6O2Xn8pV33BRu
-	 BlXBHQuV8YKh4n+9HQJxJAzMq7l/ffM1pmrXXqYaKGGrpzXB3cLjn5wUWQL/gBbigSpem
-	 SM16VD2q2uJMpzqJ6rrYzL29dxNIp1f3y3gRwu7Pcp0xiwZcnyiSo9E0kfp42x3Q/+/H6
-	 CJm2kUxp/Dbjs8rTAGrnJLLd3dUnLG0QgfVa6ZfoJQagrOueSnIB7dvECIAgzCkmLHV3C
-	 oZXQaBAIBMllLp7JfWkkzzgTKfHGuOH+XWD9+TXOsXG2laA0NmXdlTTQ3JhAYvvOmIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555388;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PhOxxqEJHFktTqK1lK9CQuGpqGFmBZp8uFN1nUMVzv4=;
-	b=PlKYy3BRI4jFNc07WEzzb8emM4lMjas6n9Pcl5baEUgFzR3+WRL33+FPbIp3tYPZw2j6
-	 RCrSt+95Smpf3s07Qgzah+QiXMgz15TZbEU9DgqaIWPBQKuXcW/qNqRFvUIoKaVCgPtKc
-	 fPOw7MC0UqiaYsxcyTp9AxLCtwybgPzjK4ypMiwKtMafozS/pIoaBgsiq779yOtt8iYI3
-	 Qkcy3sequ4LwiX6AxYc8Vs+NHdN3hP496mCoEFU+hdUsS5XR0lWtmNZD5LfDcTD/IZ8PN
-	 PL8+Pv0zvpPK+p0cj88NGvCQgI7/23EIPrF6iyMraU3l28yyMqgd5O6RNvWP3nzAB0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRHFuqF4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47A4606A692;
-	Tue, 29 Dec 2026 14:43:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRHFuqF4
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798555388;
-	b=hUl/epOUDrhaX7XXutLup6vXi26tkS8KrC+IxdU6Qds/L+Na/HSbpKleb+De9jBO8qFP
-	 IjsRc1XaxfJtuq2usbUU4U2fJRo6T5/M5veNR/FkoPzQo5ci1cYYFXlC9bffM8mzhl8Vg
-	 3z5U3MoJ2izYyM9HTiv9PqXkXbnQ4Lg4fvtWTyz3st5pEt45TQuo+Umk1jT6egYB1ysmx
-	 066syCLlIj0CQfodEKv4WD+4e7EGatIThxaXap06OVR6jGrugo9CHWMGTi9AHltkcd/IX
-	 KXyqXu4WLzLSvgEmVAyud1FFDtT6f7fDwe2unnibYZyjoCxgmWlBd/GcHDql723udRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798555388;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PhOxxqEJHFktTqK1lK9CQuGpqGFmBZp8uFN1nUMVzv4=;
-	b=ASHzQz7xHJLocfXxm6ndOEbLItRpdBtkTbSwK8ODL6Fg8vQp9JcgU5DjuUASKBDOAU5b
-	 3Y3LDur6BsJVSG+Xr/qV1H1M0e3lxE2IF1rJMrE4rHpyL3J5BLGpnefDI4SlFdG5I1ciN
-	 6b0QCSkqLxACDdzA+fl0R1diV2IgQxewlKyvH50UfZLeEF6eaSZuWubInMHXcEJKj229Z
-	 79JlIfT/paexjnJAYn03+Z1nNze5Kkbsvlb02LLAHq4TtHkgBfG4GD7ZrG1ohGHMKSAEN
-	 WspV67OYgF4JxEJqCdjzroa0+Cwob6UzoGwOCqzKelbrWenZNGcHSvjUHbwS/045TzQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798577511;
+	b=dZsJc/xUmBRcFeRDzQLt2LlC/sXN0WEQH0S1dj5hYPnXFwPiZtcvzJTlvXWK9udQxrWT
+	 E2foTUoRPeMfFscoFKOX6Qtg/RL6MRZZ65P+uyTYjc8tOP45z4ex+r6O9yZnaG8PpYF8p
+	 OIBPMUfAFNFiGJPfWtPzQDOH/FmoG40HAe54nBrzCWP9eGGPeRO4v/BwJmxn+eGVFtZoF
+	 J5aAkUW4zNWmUqmPxUq4Xt2xzUveinppwTQfE72b9Di4KDQF2FEuXi8xu7fWz/z90x58S
+	 QhVAHo7hW6IE9Vuh5cQMwntLMJC+upwoSIBALdIfpyv3q6jakA+sUI9Wv5twUdCgpvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577511;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
+	b=at2fhne7n96n6O9JQw+FHn9v6P2WYp5SrW7VkHIJjGz9bR1vooaOyXZ1vcUgp395DZ88
+	 Q99Tnpyw27b0V5+oLn+rNm3HR4FhRC70mdfht9c2wgyBhhltmi1AqoSmI22seT9GQ+np8
+	 V8rJYhMUkSeLn3QexKrTUbVvqglemaPRF0hyV20VpGySe95Y+JwY/9qtPeNbv9bZoqfiI
+	 SPt88gObNWGdbDFgvJ3DPJScuWCuV9CqczqIIta0QgAQx2A/0F3UMqJxIAWqUqXdrBRzN
+	 uj6P/OlGzobStFC+X0IZhtofIk9XuIJ4UbvUjyljLwJlCjCXrgiWI2NswUw9LbKjuPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="LDdul/Hg";
+	arc=none smtp.remote-ip=209.85.222.199
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E1C351F000DE;
-	Tue, 29 Dec 2026 14:43:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555388;
-	bh=PhOxxqEJHFktTqK1lK9CQuGpqGFmBZp8uFN1nUMVzv4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KRHFuqF4U5qRrlD4aSSwhGUWgvRUfNaDLKcx+JVNTAVrNEg4vtINHU3AhXE2JAkIW
-	 7k8kGendmBKxUY91+qst4qGqfiUm4HFNzeezPefMlUdPfNHWgxr/ZrCBYzsQ0xFvuO
-	 CDajNRJrqYnY8eO/ctDFKQetcBWehbio73wOCXV1xieHUC7Y/4wnPqeKbuLXIMmuww
-	 gxs1Oi8+CiOJR2Q+bkzuR854yIleoFcxHFpz826i+rzudpb2ihaSyN1LRB86rtftR9
-	 xuXLMkCQEZTQLdGUy50/2KlmA4Uo34n1qFSBNI3d2H48N6G8/E1t2QrGsArhOFgupQ
-	 29bqg9mp2dMGw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6D854586F4;
-	Tue, 29 Dec 2026 14:43:07 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 29 Dec 2026 14:43:02 +0000
-Subject: [PATCH net v2 2/2] ppp: fix use-after-free of the multilink queue
- head
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23ACE606A682
+	for <linux-ppp@vger.kernel.org>; Tue, 29 Dec 2026 20:51:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23ACE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDdul/Hg
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95370f75f10so1286876185a.3
+        for <linux-ppp@vger.kernel.org>; Tue, 29 Dec 2026 12:51:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798577510; x=1799182310; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
+        b=LDdul/HglJLVoqiCoQ0ixAW4Dj6civt5YNGsbLY6ygtzsZQz5Fwr8Hb/Uj25oCPG6T
+         704CwBe6hx4Sr7fh+SmuDCOmFiyG67Ic7svxZu+nx0DW83HtWd85Rh1GXJatxEjxaulK
+         BLc0U8Y/TP9zz5V1S1oGbMoUvtmc2Ic4qATyHhE9b1kuGuDwGK6s0QjKuFtTh8izwsd3
+         zLDKCLRpFiVKWmkxKGD3BjIJsvRaGzJIQ7hvCRlmLfJYH/KvKhLQb8F5VMPJCc0WW2Zr
+         0thCVJtpcDptLzLwKgkKoRTmYl9PlYyHirxXrB0dSX/qOiNtxi/6EiaC5B5sdwaoOqw2
+         QM3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798577510; x=1799182310;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
+        b=lkZezdTEDVquzgz6L70/cyvcAo1fSTbNbOCmiaRTU3KaiXYYrBjxV8NvmbMTYqfrVE
+         a1l740VGyK2YZIZiPsF8N0F7dxRvbGYLT0nfnM2K1UgQogvpt14dVs1jdGQWZFtf3Y8Z
+         sh/jriEi02fFXdn8TsO5/zPquRiGVGFXcu+RVvt8vDP5pw3IH5wI76cQCCaOzFMLaRN+
+         Ld2DSyMDSTdDpFrXzONrp30ljyWWl6IAaO38dwW7qIQO0UAOk2gJNnXaJxZpqXUcWf3u
+         Lgf2gizT56YA+Zkp1op0Jta+HOLC79Gopp+OzO2V6X80jLHIRN+EHWXD/63/Wq4aZ7ze
+         r2Rg==
+X-Gm-Message-State: AB4q+uEFpkuRGPyKc2JfjwCRL7HP3y3/3+b7QUfOXwCoyZkH1VDfm2jd
+	yxlBU4OwCjWSSqQYCKxDatJZu9Mp3zMUOcpWJ8goDc3CZHQuLX7GxJniCADgKuW+I0gjYjNT1xG
+	O9DHYkZnJpg==
+X-Received: from qkaz13.prod.google.com ([2002:a05:620a:a30d:b0:953:28ba:d0b1])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3726:b0:953:67dd:8f12
+ with SMTP id af79cd13be357-9562c7c7f06mr4169523485a.31.1798577509811; Tue, 29
+ Dec 2026 12:51:49 -0800 (PST)
+Date: Tue, 29 Dec 2026 15:51:49 -0500
+In-Reply-To: <20261218173931.653590-1-26031212468@stu.xidian.edu.cn>
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -82,78 +76,58 @@ List-Subscribe: <mailto:linux-ppp+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261218173931.653590-1-26031212468@stu.xidian.edu.cn>
+Message-ID: <willemb.10229ab1eec15@google.com>
+Subject: Re: [PATCH net v3] ppp: serialize channel operations with unregister
+From: Willem de Bruijn <willemb@google.com>
+To: Haoli Zhang <26031212468@stu.xidian.edu.cn>, andrew+netdev@lunn.ch, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com, 
+	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn, julius@bairaktaris.de
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-ppp-mp-v2-2-1c8347fdf5d7@jamessawyer.co.uk>
-References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
-In-Reply-To: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Paul Mackerras <paulus@ozlabs.org>
-Cc: Qingfang Deng <qingfang.deng@linux.dev>, linux-ppp@vger.kernel.org, 
- netdev@vger.kernel.org, stable@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555385; l=1754;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=9qcfWbb0HP/vsZY2n/cXNSl4ZXsNvlKt4djn32e1uB0=;
- b=HwznxflfpEMCI3KJYcWrGNawBZJBceGCXu7hZ4MoN2n0I2BfZ8dz4txzT5cN/vjkfu/bx6IfR
- HfQe1kYpVC7CZC1VqS0fHIKX9EHyv6FdnLBbRPH+7C8CXW3Bd00cA8P
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+Haoli Zhang wrote:
+> The channel unregister path disconnects a channel before clearing
+> pch->chan. A concurrent PPPIOCDISCONN can clear pch->ppp before removing
+> pch->clist and waiting for network readers. Unregister can then see a
+> disconnected channel and clear pch->chan while readers may still use it.
+> 
+> Serialize PPPIOCCONNECT and PPPIOCDISCONN with unregister using chan_sem.
+> Hold it in unregister across disconnect and clearing pch->chan, so an
+> in-flight disconnect completes list removal and synchronize_net() before
+> the channel driver can release its ppp_channel.
+> 
+> Bridge setup updates both endpoints in stages and can race with unregister.
+> Serialize bridge and unbridge control operations with the teardown state
+> transition using ppp_bridge_mutex. This global mutex keeps a bridge setup
+> from being interrupted between its endpoint updates; it is only used by
+> bridge, unbridge and teardown control paths, not packet forwarding.
+> 
+> Under all_channels_lock, mark the channel dead under upl and remove it
+> from the lookup lists as one transition. A PPPIOCATTCHAN lookup therefore
+> either takes its reference before the dead mark and list removal, or can
+> no longer find the channel. Bridge setup checks both endpoints under upl
+> and fails if either is dead. A bridge either completes before teardown and
+> is removed by unregister, or sees the dead state and fails.
+> 
+> Fixes: 6a196e83a1a7 ("ppp: disconnect channel before nullifying pch->chan")
+> Reported-by: syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=6b18da3ef22e33061add
+> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+> ---
+> Changes in v3:
+> - Avoid nested channel mutexes for bridge setup.
+> - Mark channels dead as they are removed from the lookup lists.
+> - Drop the redundant chan_sem around PPPIOCUNBRIDGECHAN.
+> - Explain why bridge control operations share a global mutex.
 
-When ppp_mp_reconstruct() finds a fragment with a sequence number before
-the expected one, it frees the fragment and continues. If that fragment
-is the first on the queue, head still points to it. head is then
-dereferenced when a later fragment completes a packet.
+The patch does not apply cleanly to net. Please rebase and resend.
 
-A PPP peer can cause this with a duplicate sequence number when the
-bundle has two channels:
-
-  ppp0: ppp_mp_reconstruct bad seq 2 < 3
-  BUG: KASAN: slab-use-after-free in ppp_input+0xa18/0xec0
-  Read of size 1 at addr ffff888001b05b6c by task python3/231
-
-ppp_mp_reconstruct() is inlined in ppp_input() here. The kernel panicked
-right after these reports in both test runs. With this patch it survives
-the same fragments and delivers the packets that follow.
-
-Move head to the new start of the queue before freeing the fragment.
-
-The fix was written and tested with AI assistance (Claude).
-
-Fixes: d52344a7ae8a ("ppp: Use SKB queue abstraction interfaces in fragment processing.")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179844971018.179043.15342045624587635919@kernel.org/
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
- drivers/net/ppp/ppp_generic.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/ppp/ppp_generic.c b/drivers/net/ppp/ppp_generic.c
-index 5264bc6f17a7..d05c03222971 100644
---- a/drivers/net/ppp/ppp_generic.c
-+++ b/drivers/net/ppp/ppp_generic.c
-@@ -2852,6 +2852,8 @@ ppp_mp_reconstruct(struct ppp *ppp)
- 			netdev_err(dev, "ppp_mp_reconstruct bad seq %u < %u\n",
- 				   PPP_MP_CB(p)->sequence, seq);
- 			__skb_unlink(p, list);
-+			if (p == head)
-+				head = skb_peek(list);
- 			kfree_skb(p);
- 			continue;
- 		}
-
--- 
-2.98.0
-
-
+pw-bot: cr
