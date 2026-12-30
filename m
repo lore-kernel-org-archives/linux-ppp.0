@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577511;
-	b=dZsJc/xUmBRcFeRDzQLt2LlC/sXN0WEQH0S1dj5hYPnXFwPiZtcvzJTlvXWK9udQxrWT
-	 E2foTUoRPeMfFscoFKOX6Qtg/RL6MRZZ65P+uyTYjc8tOP45z4ex+r6O9yZnaG8PpYF8p
-	 OIBPMUfAFNFiGJPfWtPzQDOH/FmoG40HAe54nBrzCWP9eGGPeRO4v/BwJmxn+eGVFtZoF
-	 J5aAkUW4zNWmUqmPxUq4Xt2xzUveinppwTQfE72b9Di4KDQF2FEuXi8xu7fWz/z90x58S
-	 QhVAHo7hW6IE9Vuh5cQMwntLMJC+upwoSIBALdIfpyv3q6jakA+sUI9Wv5twUdCgpvA==
+	t=1798621778;
+	b=q1KDOO0kqV7cjISwispZzJeY0w4mjx+RzBgHiJuBRCKxfZIJjDiclkddyxOBOlXnsjRT
+	 s0vWZ/2mu3J/fMtlF4GEaMGrXlct6crflshIxQX6KBbc0DLrxz+OnqV/rzl0AtELvWRdT
+	 AmwksWb3AnncC3XedUYp+2mHUQ+3AStuQxyA+3WXS2yC+plgvXHJJqcfagKt1PiEixAJs
+	 7i5Vv+D/qDsvnWCMZ41y5Wnizz9O/RSjpQjk9tgOYjF6zVMXzRJW/5Q3IEjnA5zDqyibk
+	 ROciB4FqyOQ1lrg9ZL1NWCPx02FWCn8bRWSSZvrqxHud9HqU6UUlW7dYIbbKbMKdFyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577511;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
-	b=at2fhne7n96n6O9JQw+FHn9v6P2WYp5SrW7VkHIJjGz9bR1vooaOyXZ1vcUgp395DZ88
-	 Q99Tnpyw27b0V5+oLn+rNm3HR4FhRC70mdfht9c2wgyBhhltmi1AqoSmI22seT9GQ+np8
-	 V8rJYhMUkSeLn3QexKrTUbVvqglemaPRF0hyV20VpGySe95Y+JwY/9qtPeNbv9bZoqfiI
-	 SPt88gObNWGdbDFgvJ3DPJScuWCuV9CqczqIIta0QgAQx2A/0F3UMqJxIAWqUqXdrBRzN
-	 uj6P/OlGzobStFC+X0IZhtofIk9XuIJ4UbvUjyljLwJlCjCXrgiWI2NswUw9LbKjuPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621778;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8vLuLRYgptbdYxt9W9r+rdTzK23JoCzbDzGLu/hl/B0=;
+	b=UhOVJp1ZFNur+TiX4Zskkh+iWgtiFhKyVU4kJCxA7Roenx0Q1JVY11ex9AzVC2xKXqT9
+	 NzjbLskkxQ/mpvkjXR9JUXXfBZ/8jIOdhUbRanMXRve1NKzd5HfZpqSQyJn0zrU9PkD4a
+	 z++uiiz1bvk/cKY2bojWlHYDI1tHQprTp3nKuxk5uZnkDh35FzqKpG+tUbm3WSZo3rWDl
+	 Xm/OuvYk+jwuJ6TJntj2CyxTX/3gBBmIjY+tTdpyx6nCe+SGHviSTOYugldFFCHn/2/Bw
+	 6L+65MeCovPrISO8jTOv/RU7Xj06kganlW6YKHy64HOyH/A0rI4F1whZyVpeP7/hagg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="LDdul/Hg";
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UH0Z0GcN;
+	arc=none smtp.remote-ip=95.215.58.27
+Received: from out-27.mta1.migadu.com (out-27.mta1.migadu.com [95.215.58.27])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23ACE606A682
-	for <linux-ppp@vger.kernel.org>; Tue, 29 Dec 2026 20:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23ACE606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72A4606A682
+	for <linux-ppp@vger.kernel.org>; Wed, 30 Dec 2026 09:09:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C72A4606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDdul/Hg
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95370f75f10so1286876185a.3
-        for <linux-ppp@vger.kernel.org>; Tue, 29 Dec 2026 12:51:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798577510; x=1799182310; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
-        b=LDdul/HglJLVoqiCoQ0ixAW4Dj6civt5YNGsbLY6ygtzsZQz5Fwr8Hb/Uj25oCPG6T
-         704CwBe6hx4Sr7fh+SmuDCOmFiyG67Ic7svxZu+nx0DW83HtWd85Rh1GXJatxEjxaulK
-         BLc0U8Y/TP9zz5V1S1oGbMoUvtmc2Ic4qATyHhE9b1kuGuDwGK6s0QjKuFtTh8izwsd3
-         zLDKCLRpFiVKWmkxKGD3BjIJsvRaGzJIQ7hvCRlmLfJYH/KvKhLQb8F5VMPJCc0WW2Zr
-         0thCVJtpcDptLzLwKgkKoRTmYl9PlYyHirxXrB0dSX/qOiNtxi/6EiaC5B5sdwaoOqw2
-         QM3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798577510; x=1799182310;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e1vtRYKxiZdYBhMT5W+KXH8co8Oi8d/1sibFThaCI6Q=;
-        b=lkZezdTEDVquzgz6L70/cyvcAo1fSTbNbOCmiaRTU3KaiXYYrBjxV8NvmbMTYqfrVE
-         a1l740VGyK2YZIZiPsF8N0F7dxRvbGYLT0nfnM2K1UgQogvpt14dVs1jdGQWZFtf3Y8Z
-         sh/jriEi02fFXdn8TsO5/zPquRiGVGFXcu+RVvt8vDP5pw3IH5wI76cQCCaOzFMLaRN+
-         Ld2DSyMDSTdDpFrXzONrp30ljyWWl6IAaO38dwW7qIQO0UAOk2gJNnXaJxZpqXUcWf3u
-         Lgf2gizT56YA+Zkp1op0Jta+HOLC79Gopp+OzO2V6X80jLHIRN+EHWXD/63/Wq4aZ7ze
-         r2Rg==
-X-Gm-Message-State: AB4q+uEFpkuRGPyKc2JfjwCRL7HP3y3/3+b7QUfOXwCoyZkH1VDfm2jd
-	yxlBU4OwCjWSSqQYCKxDatJZu9Mp3zMUOcpWJ8goDc3CZHQuLX7GxJniCADgKuW+I0gjYjNT1xG
-	O9DHYkZnJpg==
-X-Received: from qkaz13.prod.google.com ([2002:a05:620a:a30d:b0:953:28ba:d0b1])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:3726:b0:953:67dd:8f12
- with SMTP id af79cd13be357-9562c7c7f06mr4169523485a.31.1798577509811; Tue, 29
- Dec 2026 12:51:49 -0800 (PST)
-Date: Tue, 29 Dec 2026 15:51:49 -0500
-In-Reply-To: <20261218173931.653590-1-26031212468@stu.xidian.edu.cn>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UH0Z0GcN
+X-Envelope-To: linux-ppp@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=IMe9c/CypjTlyiucH7Frb5Gl3NSK9+qzNo9cFzOAMUE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798621775; v=1; x=1799226575;
+ b=UH0Z0GcNriiKqAq+nn7OrjzE8V3ya3ATKmD2qL5pHqBmga5zlvo50RFyvy24GtlT5qVUbdn6
+ JYQ9SombpSDGGFP8crLarsJoxwCYIDuISDsDFdjanM9jZ1Zwn2tvAVRn6UWMrHAVSp4qqLutdPn
+ J0ynVuaw73DvIW38O0fjXuSg=
+X-Envelope-To: linux-ppp@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2ea87c39772f475a;
+	Wed, 30 Dec 2026 09:09:35 +0000
+X-Mizu-Trace-ID: 2ea87c39772f475a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
+Date: Wed, 30 Dec 2026 17:09:27 +0800
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -76,58 +57,57 @@ List-Subscribe: <mailto:linux-ppp+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261218173931.653590-1-26031212468@stu.xidian.edu.cn>
-Message-ID: <willemb.10229ab1eec15@google.com>
-Subject: Re: [PATCH net v3] ppp: serialize channel operations with unregister
-From: Willem de Bruijn <willemb@google.com>
-To: Haoli Zhang <26031212468@stu.xidian.edu.cn>, andrew+netdev@lunn.ch, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com, 
-	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn, julius@bairaktaris.de
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
+To: james@jamessawyer.co.uk, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Paul Mackerras <paulus@ozlabs.org>
+Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+ James Carlson <carlsonj@workingcode.com>
+References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Haoli Zhang wrote:
-> The channel unregister path disconnects a channel before clearing
-> pch->chan. A concurrent PPPIOCDISCONN can clear pch->ppp before removing
-> pch->clist and waiting for network readers. Unregister can then see a
-> disconnected channel and clear pch->chan while readers may still use it.
-> 
-> Serialize PPPIOCCONNECT and PPPIOCDISCONN with unregister using chan_sem.
-> Hold it in unregister across disconnect and clearing pch->chan, so an
-> in-flight disconnect completes list removal and synchronize_net() before
-> the channel driver can release its ppp_channel.
-> 
-> Bridge setup updates both endpoints in stages and can race with unregister.
-> Serialize bridge and unbridge control operations with the teardown state
-> transition using ppp_bridge_mutex. This global mutex keeps a bridge setup
-> from being interrupted between its endpoint updates; it is only used by
-> bridge, unbridge and teardown control paths, not packet forwarding.
-> 
-> Under all_channels_lock, mark the channel dead under upl and remove it
-> from the lookup lists as one transition. A PPPIOCATTCHAN lookup therefore
-> either takes its reference before the dead mark and list removal, or can
-> no longer find the channel. Bridge setup checks both endpoints under upl
-> and fails if either is dead. A bridge either completes before teardown and
-> is removed by unregister, or sees the dead state and fails.
-> 
-> Fixes: 6a196e83a1a7 ("ppp: disconnect channel before nullifying pch->chan")
-> Reported-by: syzbot+6b18da3ef22e33061add@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=6b18da3ef22e33061add
-> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+Hi,
+
+On 2026/12/29 22:43, James Sawyer via B4 Relay wrote:
+> Patch 1 fixes a kernel panic when a multilink fragment arrives in an outer
+> packet that was reassembled by IP defragmentation. Patch 2 fixes a
+> use-after-free that Sashiko found while reviewing v1.
+>
+> Tested on v7.4 with KASAN, using network namespaces in one VM. Fragment
+> list support was turned off on the outgoing veth device, because veth has
+> it and physical NICs generally do not. PPTP and L2TPv3 use the same
+> receive path but were not tested.
+>
+> The PPP peer can trigger both bugs. The reproducers are available to
+> maintainers on request.
+>
 > ---
-> Changes in v3:
-> - Avoid nested channel mutexes for bridge setup.
-> - Mark channels dead as they are removed from the lookup lists.
-> - Drop the redundant chan_sem around PPPIOCUNBRIDGECHAN.
-> - Explain why bridge control operations share a global mutex.
+> Changes in v2:
+> - Patch 1: move the check after the test for old sequence numbers, and
+>    skip frames that hold a complete packet (Sashiko).
+> - Patch 1: unclone or linearize, not both, and unclone only first
+>    fragments (Sashiko).
+> - Patch 2: new, for a use-after-free that was there before (Sashiko).
+> - Link to v1: https://patch.msgid.link/20261224-ppp-mp-v1-1-87254b45932a@jamessawyer.co.uk
+>
+> ---
+> James Sawyer (2):
+>        ppp: do not overwrite the frag_list of multilink fragments
+>        ppp: fix use-after-free of the multilink queue head
+>
+>   drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
+>   1 file changed, 16 insertions(+)
 
-The patch does not apply cleanly to net. Please rebase and resend.
+I don't think PPP Multilink has any active Linux users these days, as it 
+was designed for slow serial links, not for modern networks.
 
-pw-bot: cr
+Given that it's outdated, unmaintained, and flawed, I'll consider 
+removing it sometime later.
+
