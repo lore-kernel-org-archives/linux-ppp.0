@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659012;
-	b=G43MNaAY4pzqXCiAZhsIf9MHXuYFKVdCscNto5ChzNX15DDJchn4v+o7uOlU5DH71xvC
-	 GLLCv4lgTmqby1izhHGpG/fw2E6FjAGlbDfPHaq/ggDcLWvrnOEv5kd4ASXM8nNrxn1Ba
-	 PmsfccIHvcWbBkN1hYIfEt14obQxb+x50JhHWI3vd9qsOYEcO7TOkSyU62GLBYOEpOFyR
-	 bIpydgb6hOt89ZKkxey8YmshoSISnXp5cU9Tw844PRYWphiE4NKA0FhEXcea52s7gzItA
-	 OrTJm6bc+sF2RrIw+hqfoh4OyecnOHZ562Jt+DA7bBu1lDptOZorcshoA/nsDi2qBOA==
+	t=1798692535;
+	b=Qqyo2x0zzMRcx17YitLnDKC2bil+YsF9/LtTu1VYKc56mFwF9UraWHA51NUMegdYJEiA
+	 eDvJmP/Ou4SlqRrvncEIbwcz6tL2fCNu928QEkx5RG+UoCsJ0jyXhIgKXg+XLQTluf7Lr
+	 tu8XnHlZAhF5T1gGV61PQoeLyRadeZI4Tr+tUa5yCgCv16aI3cVBj2OxZTcZFVZacjqJs
+	 lNe0fJsW18I4JoaalCt2RzSn9Mv9k61551BF0jEaE0sIL8wZ/zICFJMX3gJZLJEz3Bvq5
+	 gChbZ5c3GUtOqjBCTtBF55wlE26omsIB5s2ivfMyGXyJh4aPeC0sdfPCvIBSMopbSoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659012;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=jXlxTQAIZ0eP4sP4CpZHUqHHu9v3ok1N5FXn0gX/ZVg=;
-	b=0Zw6tz9r+Ys/LGZAlUMLiP7/Zboi5Bmng7cV7rMhvNSa2Rbytub47Rm8DriQG0MvNR0y
-	 urXSDx8nvn3NRs89emvhEpSw8PrO+NGJ5ecJkJxiv+wvHjL2LMdvVH40d0qH5loTInBx4
-	 mcdVADScMgGILZvdk4Yh8AqAnCJvARaZP14tl/BgybYjBtDG5IC1wtXD8hSCx/wtan3y9
-	 ByB0DaTMMRJx83ytzOYs5EJDP7TThbG7Xv7+GPF8I1eiL2Q+5VrdQXBC8JaBJY7y6lDvW
-	 j/bipZvKOc6B3uCpo/bvi/T14PX9ddTNgF+9rg1UcAyRtwCCUJmxUvzqGym+7Mn/rpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798692535;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RFfKN1l3D6cn8vJ+BLSkaas2WdZE8p/aJ39ZdXttQfc=;
+	b=4T6ivIw5BGnk9ZtEi1JxGCDcCUO0W+34FJJcSeR+8bWPSfcef14oH65jJ5tcHbRXu0rL
+	 whTfQREsou6YAPdyUVejjNM5BjEjCtVO0tE/VXk1/wmPedrTLE2AOhj3Rpfwn1v7jFqlh
+	 xBbJ4hED2f3lAV6fsyugWmnxCX6D0wlwClGap6TImsCp8GwHB80kOSMrAkzJ8gYRuKI3O
+	 GuQRNzF716Ltr/hewySe5e8T/trjQ+dywCo9Na3vB+QTl/pv4iG/Y2BoS7PESkI/JlhGx
+	 Lhphp5bOBmWCDq/+KoWsWVDhqw/X6izYPGodiQPpuJ50rxu6Gbj0rZnj+7n+gkcWO9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIGS+DoK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="hC34o/ta";
+	arc=none smtp.remote-ip=91.218.175.216
+Received: from out-216.mta0.migadu.com (out-216.mta0.migadu.com [91.218.175.216])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BDA1606A68B;
-	Wed, 30 Dec 2026 19:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6BA606A683
+	for <linux-ppp@vger.kernel.org>; Thu, 31 Dec 2026 04:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB6BA606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIGS+DoK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCB451F000DB;
-	Wed, 30 Dec 2026 19:30:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659011;
-	bh=jXlxTQAIZ0eP4sP4CpZHUqHHu9v3ok1N5FXn0gX/ZVg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=YIGS+DoKuxYkXIVP+I1Z0lqpApLC4Nor8qcz0ypM2EbbJaA5dWis9w1SV5MTqPW1c
-	 T3KRHKasDzcn7nZbHCUEtZi3JZbuVJaPTm8o96NmCk7ppN6i/aM0vIiK5vmdlHQKf9
-	 gErBA+8o9Q7uyVzIe5AWRAeHutox8FE1dLAWtlvvug3r0vs73bS3vTIDi0Ex5734cl
-	 jElODJYo/8xUcrwS6HcNi9nUf1FKcq25ww+tK/cijE9U48EiNkY0gg8rIUS86kMO+9
-	 25EsAGxuuZOSu+cG8rHVDW/x9kFDquCQjAa/lTquhvs/yVh7nqYXPEC9/LFk5u1HjU
-	 WyvkoKhWV7Mhw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C91380820F;
-	Wed, 30 Dec 2026 19:30:11 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hC34o/ta
+X-Envelope-To: linux-ppp@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kyka8Z+5FBhjLid73WTAbTYi7qixQ25KRmLOZ4gU2TY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798692531; v=1; x=1799297331;
+ b=hC34o/taMBHQU8Rh/xfsejP5YvHpEkLQ4XEL7n/smY7lHaPHvr99HhHpUj2aERzj4iGmMraV
+ 77IJnVHW0Ei1s87rDPiUksQQvNhUdxk7Gkmgl0TADiPVde7KgdP4kWa33ChOVxOn36K7eqT6+IV
+ 72iZhvHcyOYRcwlSTqsr0k6U=
+X-Envelope-To: linux-ppp@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bd32daec3fa02e6f;
+	Thu, 31 Dec 2026 04:48:51 +0000
+X-Mizu-Trace-ID: bd32daec3fa02e6f
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e7da0c26-9ec7-4e8f-aecd-27b08766059e@linux.dev>
+Date: Thu, 31 Dec 2026 12:48:42 +0800
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -53,48 +58,98 @@ List-Unsubscribe: <mailto:linux-ppp+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] ppp: pptp: fix out-of-bounds read on short
+ payload_len in pptp_rcv_core()
+To: "R. A. Yin" <ryingp@gmail.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Hui Peng <benquike@gmail.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-ppp@vger.kernel.org
+References: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] ppp: validate MRU value in PPPIOCSMRU
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179865901028.3646847.4893491863235675340.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 19:30:10 +0000
-References: <20261224164455.186624-1-linwb@buaa.edu.cn>
-In-Reply-To: <20261224164455.186624-1-linwb@buaa.edu.cn>
-To: Weibin Lin <linwb@buaa.edu.cn>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, qingfang.deng@linux.dev,
- linux-ppp@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
 
-Hello:
+Hi,
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+On 2026/12/31 10:31, R. A. Yin wrote:
+> From: Hui Peng <benquike@gmail.com>
+>
+> payload_len is the payload size that the sender wrote in the packet.
+> pptp_rcv_core() pulls headersize + payload_len bytes into the linear
+> data, and then looks at the payload without checking that it is long
+> enough:
+>
+>   - If the sequence number is old, it reads payload[0] to payload[4], to
+>     let LCP echo packets through.
+>   - If the packet is accepted, it reads payload[0] and payload[1], and
+>     removes them if they are the PPP address and control fields.
+>
+> If payload_len is smaller than that, the bytes were never pulled.  The
+> code then reads whatever is in the buffer after the linear data.
+>
+> The second case can also panic.  If the stale bytes look like the address
+> and control fields, the code calls skb_pull(skb, 2).  The skb->len < 3
+> check before it does not help: skb->len also counts data in fragments,
+> while skb_pull() can only remove linear data and otherwise hits the BUG()
+> in __skb_pull().  This can be triggered from another machine:
+>
+>    kernel BUG at ./include/linux/skbuff.h:2840!
+>    RIP: 0010:skb_pull+0x32/0x40
+>    Call Trace:
+>     pptp_rcv_core
+>     __sk_receive_skb
+>     gre_rcv
+>     ip_protocol_deliver_rcu
+>
+> Do the first test only if payload_len is at least 5, and the second only
+> if it is at least 2.  The bytes are then known to be linear, both for
+> reading and for skb_pull().  A shorter payload cannot contain what the
+> tests look for.  Do not drop it, because a single byte can be a valid
+> frame with a compressed protocol field.
+>
+> Check payload_len and not skb->len, because only payload_len bytes of the
+> payload are known to be linear.
+>
+> The panic was found by an AI code review (Claude), which also prepared
+> this version of the patch.  It was triggered on an unmodified v7.4
+> kernel, in User Mode Linux with a tap device and between QEMU machines
+> (e1000, e1000e, virtio-net and pcnet32; not on real hardware).  With the
+> patch the reproducers no longer have any effect (checked with the tap
+> device, e1000 and e1000e), and 24 test packets (IP and LCP, with and
+> without ack, compressed protocol field, fragments, old sequence numbers)
+> are delivered to PPP exactly as before.  pptp.c is the same in v7.4 and in
+> current mainline (f69035c81d74).  The selftests were not run; none of
+> them covers PPTP.
+>
+> Fixes: 00959ade36ac ("PPTP: PPP over IPv4 (Point-to-Point Tunneling Protocol)")
+> Cc: stable@vger.kernel.org
+> Assisted-by: LLM
+> Signed-off-by: Hui Peng <benquike@gmail.com>
+> [R. A. Yin: keep one-byte payloads, rewrite the changelog, test]
+> Signed-off-by: R. A. Yin <ryingp@gmail.com>
+> ---
+> v2:
+>    - do not drop one-byte payloads, a compressed protocol field alone is a
+>      valid frame (Sashiko review of v1)
 
-On Fri, 25 Dec 2026 00:44:55 +0800 you wrote:
-> PPPIOCSMRU in ppp_ioctl() stores the user-supplied signed integer val
-> into ppp->mru without any bounds checking.
-> 
-> When ppp->mru is negative (for example, -1), ppp_decompress_frame()
-> computes obuff_size = ppp->mru + PPP_HDRLEN (3 bytes), allocates a tiny
-> skb via dev_alloc_skb(3), and passes obuff_size as osize to
-> ppp->rcomp->decompress(). In z_decompress()
-> (drivers/net/ppp/ppp_deflate.c), osize is not checked against
-> PPP_HDRLEN: after writing the 4-byte PPP header, state->strm.avail_out
-> = osize - PPP_HDRLEN underflows the unsigned int to UINT_MAX
-> (0xffffffff), allowing zlib_inflate() to write attacker-controlled
-> decompressed data past the end of the skb's skbuff_small_head slab
-> object:
-> 
-> [...]
+This may be a pre-existing issue, not caused by your patch: Is PFC 
+(Protocol Field Compression) or ACFC (Address-and-Control Field 
+Compression) on PPTP tested on architectures with strict memory 
+alignment requirements?
 
-Here is the summary with links:
-  - [net,v2] ppp: validate MRU value in PPPIOCSMRU
-    https://git.kernel.org/netdev/net/c/67231b0c55b3
+Enabling either PFC or ACFC misaligns the outer IPv4 header on 
+transmission. If MPPE is not enabled, it also misaligns the inner IPv4 
+header on reception. Will it cause performance regressions or kernel 
+panics on those architectures?
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Please rerun your tests on QEMU MIPS32r2, with 
+/sys/kernel/debug/mips/unaligned_action set to 2.
 
+Best regards,
+
+Qingfang
 
