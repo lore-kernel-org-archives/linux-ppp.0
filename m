@@ -1,43 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.78.21.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744048;
-	b=nc/b+bm9VyYirZ6TIkIf7fOyfokcbVN46J7kbczxzHNWijmfTT23sT2rPpbZcoVWLcg9
-	 GjvvwO8IzFS77Fjz5VK3Ku7VXjVXQmYjSzaW0WgTOW+dckJWJdC2hJC9BMVQCBLtaxdm6
-	 vEXGU39uT7TLZn3GKWBBSJPGcYanKP7o3bMpvLD3A9CzxoUdj1f2Bq6+7b64gJKb7vJOm
-	 QYhxsmTH++VBz856dXqnZMNO8xm+jxif2b4LLIeAkS78wuUPyyrjXAmW8OC/2bxU6NydT
-	 lTLUJ7thJ3X18JbTzS3J2zmtXQzI6Yr0vPmD5jCqElmACYVpq4qTnMeLRzHVxX31DIw==
+	t=1798794745;
+	b=VzA6R0ZP6t0kyGZrYo0aRdb4yX+7oeSNtLtZp5un10Jy6vCnV21aWd1PCvPdw0SpZbDf
+	 8WbCzFrE4Bt0n+N1u6HAD3zig25am0OHLNJa992KHd2n52PYDq3VPZX0S7vbZb8HhXYZH
+	 P3uzCIuwpVLt6XYOCx96r3I4eHLdhkvpi9BxgYwoITnMFfoXGh34rABilTfGFQwvAh8xu
+	 SKT9pjxbRR7fKZPWS7q2qWL4idlxOe1jW5cyJR+f+9B5QnH2QTiGeDK/7NmskXy9dzsJi
+	 o06IUUGOCp09FuuG4/wCiSlTGFHePokSupNoY3tQOVQT5IpSoDvR4oDQdqMQVxucwjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744048;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798794745;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=96n8m8VX2rGab2vu1cAsnLQF7NGCVBURZ1bkAhROtMk=;
-	b=0w9XwSCLhKFgExR1TaFxbPO4GRz9JjFIatAAn69YwL7H1ecmO3BLKFVzPOoMmpMkEVNC
-	 kAz/pnmVGUGh4DQ+LBriFpHAy6eLd0qGN0rhauIjY6tqZfV0bTXKYM7t4PjNPx4opAwEt
-	 Cu8qgP0wWg1Jerj4vxAquZo9gjZK3iBJcyUOcCFrMOe3i35Qh6WRdmynSlnX1WnDS2L38
-	 usXjDde7rUvfXr3a1pISO/TvQnrg9UwMvbV1hKilsW1XAv3H/w8Y+bCMhuEPphPRwqbje
-	 0b7MlUgM7wqSwbr0+PguEp8GInGUFSsKQAWVwZ3MpnXl+DICLG1Kdy5Rz5E3x2S7wyA==
+	bh=Xx4jrKzgLSy+ZQ//xz0Er6ISm6lTUP3cuBwTkQ5Wl/A=;
+	b=t+pkhCECNVmt72LMdnBEq1P8vJ8509tW52oGhjErmpv3dRD7CGgF1e3y/iHykh0kNIjL
+	 xApoQwsQo6NXo6FIEsv0lKLI1YPkYlpGPnYJnyMB/QDjywCGP8WzlF+YQFCusuABfA4uk
+	 79NTW/9u08oXPWZd4Lih3MYWryzIei40xnjjQZParD1ed30wAqCL9soe6miVqVz4gggmP
+	 e0Kpth/rnYgMW9SurSDUFPAmp+7i2UpgxH29grdeOIjJDUFyWceE8yFs63ozKDM6URjgk
+	 hd8Sy/a+BjKQZ8o3DwQfoB61+qvOihtZt1HNJy9HYQX7B+m16XNX98VzymydPsEHW4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=workingcode.com;
-	spf=pass smtp.mailfrom=workingcode.com;
-	arc=none smtp.remote-ip=50.78.21.49
-Received: from carlson.workingcode.com (carlson.workingcode.com [50.78.21.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB7C606A31F;
-	Thu, 31 Dec 2026 19:07:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB7C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=workingcode.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=workingcode.com
-Received: from [192.168.254.12] (ryzen.workingcode.com [192.168.254.12])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DPk4fjNw;
+	arc=none smtp.remote-ip=91.218.175.181
+Received: from out-181.mta0.migadu.com (out-181.mta0.migadu.com [91.218.175.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by carlson.workingcode.com (Postfix) with ESMTPSA id 827DF1E201C0;
-	Thu, 31 Dec 2026 14:07:20 -0500 (EST)
-Message-ID: <a13e39a9-00ac-4cc7-aecb-69e5dbdd22e9@workingcode.com>
-Date: Thu, 31 Dec 2026 14:07:20 -0500
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAD2606A684
+	for <linux-ppp@vger.kernel.org>; Fri,  1 Jan 2027 09:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAD2606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DPk4fjNw
+X-Envelope-To: linux-ppp@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DrTy5IE5jLBdEltOOjD9rNmuYFpSTTt3WBrAQoA55Xo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798794741; v=1; x=1799399541;
+ b=DPk4fjNw2JvPp0HgRSP2rPCKkUVS3Qx3fDqWuzDcFFQEc4PcW4GEePW9hv4F6bP6/+zRZmsL
+ f2pZxxbzz+wyb5MrsESzlta2u8EVsCadr+DjXJhqjOXbd+M0OfF2nCyBQF1b+INnhj2XcLed1CX
+ 575AvQH7/Z1j/Ho/c4mYOWik=
+X-Envelope-To: linux-ppp@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b90deb4df51d8c45;
+	Fri, 01 Jan 2027 09:12:20 +0000
+X-Mizu-Trace-ID: b90deb4df51d8c45
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <60aa1c3f-97e1-4fc9-8146-888531689793@linux.dev>
+Date: Fri, 1 Jan 2027 17:12:13 +0800
 X-Mailing-List: linux-ppp@vger.kernel.org
 List-Id: <linux-ppp.vger.kernel.org>
 List-Post: <mailto:linux-ppp@vger.kernel.org>
@@ -48,51 +59,59 @@ List-Owner: <mailto:linux-ppp+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 0/2] ppp: fix two multilink reassembly bugs
-To: Qingfang Deng <qingfang.deng@linux.dev>, james@jamessawyer.co.uk,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Paul Mackerras <paulus@ozlabs.org>
-Cc: linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261229-ppp-mp-v2-0-1c8347fdf5d7@jamessawyer.co.uk>
- <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
+Subject: Re: [PATCH net v2] ppp: pptp: fix out-of-bounds read on short
+ payload_len in pptp_rcv_core()
+To: "R. A. Yin" <ryingp@gmail.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Hui Peng <benquike@gmail.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-ppp@vger.kernel.org
+References: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+ <e7da0c26-9ec7-4e8f-aecd-27b08766059e@linux.dev>
+ <CAJZZNz2e=b=BzGUS=XFs5+2ZNJfM0K_CNZRiXzMN86zLfd=tsA@mail.gmail.com>
 Content-Language: en-US
-From: James Carlson <carlsonj@workingcode.com>
-In-Reply-To: <8dd363a1-4b85-4033-b9f9-1ef0c0ea76ff@linux.dev>
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <CAJZZNz2e=b=BzGUS=XFs5+2ZNJfM0K_CNZRiXzMN86zLfd=tsA@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/30/26 4:09 AM, Qingfang Deng wrote:
->>   drivers/net/ppp/ppp_generic.c | 16 ++++++++++++++++
->>   1 file changed, 16 insertions(+)
+On 1/1/2027 1:46 AM, R. A. Yin wrote:
+> On Wed, Dec 30, 2026 at 8:48 PM Qingfang Deng <qingfang.deng@linux.dev> wrote:
+>
+> Hi Qingfang,
 > 
-> I don't think PPP Multilink has any active Linux users these days, as it 
-> was designed for slow serial links, not for modern networks.
+> Thanks for looking. Yes, you are right, and it is a pre-existing issue. I
+> had not tested PFC and ACFC with alignment in mind.
 > 
-> Given that it's outdated, unmaintained, and flawed, I'll consider 
-> removing it sometime later.
+> I tested v7.4 with and without this patch on QEMU Malta (24Kf, MIPS32r2,
+> big endian). For each case, 10 UDP packets go out through ppp0 without
+> MPPE and are fed back in through a tap device. These are the unaligned
+> accesses per packet, from unaligned_instructions in debugfs:
+> 
+>    PFC  ACFC   send   receive
+>     0    0       0       0
+>     1    0      24      26
+>     0    1      15      17
+>     1    1      24      26
+> 
+> The numbers are the same with and without the patch. With
+> unaligned_action set to 2, the register dumps are mostly from
+> ip_send_check() on send, and from ip_rcv_core(), ip_rcv_finish_core() and
+> udp_rcv() on receive. None are from pptp_rcv() or pptp_rcv_core().
+> 
+> There is no panic: MIPS emulates the accesses, and all packets arrive. So
+> on MIPS it costs performance. I did not measure how much, and I did not
+> test other architectures.
+> 
+> I also reran the tests for this patch on MIPS with unaligned_action set
+> to 2. The reproducer panics the unpatched kernel and has no effect on the
+> patched one, and the 24 test packets are delivered the same by both.
+> 
+> This patch only adds length checks in front of byte reads, so I would
+> keep it as it is and fix the alignment separately. Would you like to do
+> that, or should I?
+You can keep it as-is, and post the alignment fix separately.
 
-I'd agree with that. Though it's designed in a fairly general-purpose 
-way, the big motivator for multilink PPP was ISDN. The residential 
-version of ISDN ("Basic Rate ISDN" - BRI) had two 64kbps synchronous 
-channels that were just about perfect for multilink.
-
-It's technically possible to do multilink PPP using other serial 
-connections, but it comes with issues that make it less advantageous. In 
-particular, any variance in delay between the links gets magnified by 
-reassembly and avoidance of reordering, which means that if you have 
-typical error-correcting modems in the way, it won't be pretty.
-
-Given that ISDN carrying PPP (sync HDLC, V.120, V.110) has pretty much 
-run its course almost everywhere in the world -- I think plain old 
-dial-up is more common at this point -- I'd be surprised if anyone needs 
-it except for a very niche application. And even then, you might well be 
-better off with good OS support for parallel links at the network (IP) 
-layer rather than down in the data-link layer.
-
-It had a good run.
-
--- 
-James Carlson     42.703N 71.076W FN42lq08    <carlsonj@workingcode.com>
+Best regards,
+Qingfang
